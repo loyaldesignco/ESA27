@@ -12,7 +12,11 @@ if (existsSync('.env')) {
 
 export default defineCliConfig({
   api: {
-    projectId: env.PUBLIC_SANITY_PROJECT_ID,
+    projectId: env.PUBLIC_SANITY_PROJECT_ID || '32uvoe9x',
     dataset: env.PUBLIC_SANITY_DATASET || 'production',
   },
+  // The Studio is hosted by Sanity at https://souzabjj.sanity.studio (`npx sanity deploy`),
+  // not on the website, so site rebuilds never touch an open Studio tab.
+  studioHost: 'souzabjj',
+  deployment: {autoUpdates: true},
 })

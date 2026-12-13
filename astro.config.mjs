@@ -2,7 +2,6 @@
 import {defineConfig} from 'astro/config'
 import {loadEnv} from 'vite'
 import sanity from '@sanity/astro'
-import react from '@astrojs/react'
 import vercel from '@astrojs/vercel'
 
 const env = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '')
@@ -15,6 +14,8 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',
+  // The Studio moved to Sanity's hosting; keep the old address working.
+  redirects: {'/studio': 'https://souzabjj.sanity.studio'},
   build: {format: 'file'},
   integrations: [
     sanity({
@@ -23,9 +24,6 @@ export default defineConfig({
       dataset,
       useCdn: false,
       apiVersion: '2025-01-01',
-      // Sanity Studio lives at /studio on the same site
-      studioBasePath: '/studio',
     }),
-    react(),
   ],
 })

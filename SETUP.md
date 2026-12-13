@@ -5,13 +5,13 @@ This is the Emerson Souza BJJ site rebuilt from the Webflow export. It looks and
 **How the pieces fit**
 
 ```
-Sanity Studio (yoursite.com/studio)  ──publish──▶  webhook  ──▶  Vercel rebuilds the site (~1 min)
+Sanity Studio (souzabjj.sanity.studio)  ──publish──▶  webhook  ──▶  Vercel rebuilds the site (~1 min)
             ▲                                                         │
      you edit content here                                  visitors get fast static pages
 ```
 
 - **Astro** turns the content into plain HTML pages at build time.
-- **Sanity** stores the content. The editor ("Studio") is built into the site at `/studio`.
+- **Sanity** stores the content. The editor ("Studio") is hosted by Sanity at **souzabjj.sanity.studio**, separate from the website, so a site rebuild never interrupts someone who is editing. (`yoursite.com/studio` redirects there.)
 - **Vercel** hosts the site and rebuilds it whenever the code changes on GitHub or someone hits *Publish* in Sanity.
 
 > The site works before Sanity is connected — it falls back to the content in `seed/content.mjs`, which is the same content. So you can deploy first and connect Sanity second.
@@ -74,6 +74,8 @@ Then trigger one more redeploy in Vercel (or publish anything in the Studio once
    - **URL:** the deploy hook URL
    - **Dataset:** `production`
    - **Trigger on:** Create, Update, Delete
+   - **Filter:** `_type != "formSubmission"`. Form submissions are saved straight into Sanity, and without this every waiver, free class request, status change or note would rebuild the site.
+   - **Drafts:** off
    - **HTTP method:** POST
    - Leave everything else as is → **Save**.
 
@@ -81,7 +83,9 @@ Now every time someone clicks **Publish** in the Studio, the live site updates a
 
 ## 7. Editing content
 
-Go to **`https://yoursite/studio`** and sign in with the same Sanity account. (Invite other editors in sanity.io/manage → Members.)
+**First time only:** in the project folder run `npx sanity deploy` (after `npx sanity login` from step 5). It builds the Studio and puts it online at souzabjj.sanity.studio. Run it again whenever `schemas/` or `sanity.config.ts` change; content edits never need it.
+
+Go to **`https://souzabjj.sanity.studio`** and sign in with the same Sanity account. (Invite other editors in sanity.io/manage → Members.)
 
 | In the Studio | What it controls |
 |---|---|
@@ -121,8 +125,10 @@ Vercel → project → **Settings → Domains** → add `souzabjj.com` and follo
 ## For developers
 
 ```bash
-npm run dev        # http://localhost:4321  (Studio at /studio)
+npm run dev        # http://localhost:4321
+npx sanity dev     # Studio locally at http://localhost:3333
 npm run build      # static build → .vercel/output
+npx sanity deploy  # publish Studio changes to souzabjj.sanity.studio (after editing schemas/ or sanity.config.ts)
 ```
 
 - `src/pages/*.astro` — one file per page; markup is the Webflow export's, class for class.

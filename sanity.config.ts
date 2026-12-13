@@ -6,7 +6,9 @@ import {schemaTypes, SINGLETONS} from './schemas'
 // Works both inside Astro (import.meta.env) and in the Sanity CLI (process.env)
 const env = (k: string): string | undefined =>
   (import.meta as any).env?.[k] ?? (typeof process !== 'undefined' ? process.env?.[k] : undefined)
-const projectId = env('PUBLIC_SANITY_PROJECT_ID') || 'placeholder'
+// The hosted Studio is built by the Sanity CLI, which only exposes SANITY_STUDIO_* variables to the
+// browser, so the project ID falls back to ESA 2027's own (it is public, not a secret).
+const projectId = env('PUBLIC_SANITY_PROJECT_ID') || env('SANITY_STUDIO_PROJECT_ID') || '32uvoe9x'
 const dataset = env('PUBLIC_SANITY_DATASET') || 'production'
 
 const PAGES: [string, string][] = [
