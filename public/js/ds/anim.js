@@ -44,11 +44,11 @@
     el.addEventListener('mouseleave', function () { xT(0); yT(0); });
   });
 
-  // Square cursor that follows the pointer and opens up over links and buttons (fine pointers only).
+  // Round cursor that follows the pointer and opens into a ring over links and buttons (fine pointers only).
   if (matchMedia('(pointer: fine)').matches) {
     var c = document.createElement('div');
     c.setAttribute('aria-hidden', 'true');
-    c.className = 'pointer-events-none fixed top-0 left-0 z-[9999] -mt-[5px] -ml-[5px] size-2.5 border border-primary bg-primary opacity-0';
+    c.className = 'pointer-events-none fixed top-0 left-0 z-[9999] -mt-[5px] -ml-[5px] size-2.5 rounded-full border border-primary bg-primary opacity-0';
     document.body.appendChild(c);
     var cx = gsap.quickTo(c, 'x', {duration: 0.45, ease: 'power3'}), cy = gsap.quickTo(c, 'y', {duration: 0.45, ease: 'power3'}), big = false;
     window.addEventListener('mousemove', function (e) {
@@ -56,7 +56,7 @@
       var hit = !!(e.target.closest && e.target.closest('a,button,label,[role=button]'));
       if (hit !== big) {
         big = hit;
-        gsap.to(c, {width: hit ? 52 : 10, height: hit ? 52 : 10, margin: hit ? '-26px 0 0 -26px' : '-5px 0 0 -5px', backgroundColor: hit ? 'transparent' : '', rotate: hit ? 45 : 0, duration: 0.45, ease: E});
+        gsap.to(c, {width: hit ? 52 : 10, height: hit ? 52 : 10, margin: hit ? '-26px 0 0 -26px' : '-5px 0 0 -5px', backgroundColor: hit ? 'transparent' : '', duration: 0.45, ease: E});
       }
     });
     document.addEventListener('mouseleave', function () { c.style.opacity = 0; });
