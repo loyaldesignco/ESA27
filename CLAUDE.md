@@ -1,0 +1,211 @@
+# ESA 2027: Emerson Souza BJJ website
+
+Handoff for Claude Code. Brian Punger (Loyal Design Co) is moving the site from a Webflow-CSS Astro build to **Tailwind CSS 4 + daisyUI 5**. That work is done on a branch and waiting for review and merge.
+
+---
+
+## Stack and accounts
+
+| Piece | Details |
+|---|---|
+| Framework | Astro 7, static output, `@astrojs/vercel` adapter, `trailingSlash: 'never'`, `build.format: 'file'` |
+| CSS | Tailwind 4.3 via `@tailwindcss/vite`, daisyUI 5.8, one custom theme `esa` |
+| CMS | Sanity, project `32uvoe9x`, dataset `production`. The Studio is hosted at **souzabjj.sanity.studio**, and `/studio` redirects there |
+| Hosting | Vercel project `esa27` (`prj_s3y966ekR4hua2F7lWbP1UBXzaVj`), team `team_fqIQSncoiwvLnAKZOAfXnqqX` |
+| Repo | `loyaldesignco/ESA27`. Production builds from `main` |
+| Live site | esa27.vercel.app, later **souzabjj.com** (Settings → `siteUrl`) |
+| Motion | GSAP 3.13 + ScrollTrigger, Lenis 1.1 and three.js 0.149, all from CDNs |
+| Fonts | Adobe Fonts kit `poh0yjf` (`titillium-web`, `ibm-plex-mono`, `lora`) |
+| Forms | Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with the academy's Google Form as a backup copy |
+
+## Where things stand
+
+- **Branch `tailwind-daisyui`** has 16 commits ahead of `main`, ending at `2152271` ("Wrap up…"). Every page is rebuilt on daisyUI and the Webflow layer is deleted.
+- **Preview:** `esa27-git-tailwind-daisyui-loyaldesigncos-projects.vercel.app`. It sits behind Vercel SSO, so you have to be signed in.
+- **`main` is unchanged.** It is still the Webflow-CSS build at `ceed7aa`.
+- **Work happens in Claude Code in Brian's local clone** (`C:\Users\brian_loyal\Documents\Github\ESA27`), which is checked out on `tailwind-daisyui`. Edit, build and commit there directly; no more `.patch` files from chat sessions.
+
+### Checks already passed on the branch
+
+- **axe:** 0 violations at 1440px on all 10 pages (9 pages plus `/styleguide`). At 375px the only finding is a minor one, see "Known exceptions".
+- **Horizontal scroll:** none at 320, 375, 414, 768, 1024, 1280, 1440 or 1920px.
+- **Wrap-up cleanup:** before-and-after full-page screenshots are pixel-identical. The only differences are the live countdown and the random History particles.
+- **Behaviour:**
+  - The live schedule marks past and next classes and today's tab or column.
+  - The booking and waiver forms post to the forms service and the Google Form, using mocks in tests.
+  - The waiver shows the guardian section for minors and renumbers the sections after it.
+  - The gallery carousel and the lightbox dialog support keyboard, Escape and focus return.
+  - The black belt filter is CSS only. On a test build it showed 23, 12 and 11 cards.
+  - The History timeline follows the event in view.
+
+## Decisions waiting on Brian
+
+1. **Opening hours.** There are two sources and they disagree.
+   - Site settings `hours` says: Mon/Wed/Fri 11:00 AM–9:00 PM, Tue/Thu 6:00 AM–8:00 PM, Sat 10:00 AM–1:00 PM, closed Sunday.
+   - The JSON-LD `openingHoursSpecification` is computed from the class times instead (`src/lib/schema.ts`, `openingHours()`: first class start to last class start plus one hour). That gives Saturday 11:15–12:15, for example.
+   - Brian has to pick which one Google should see.
+2. **Shorter meta descriptions.** All 8 pages have drafts in Sanity at 141–153 characters; the published ones run up to 271. Publish them with the Sanity MCP `publish_documents` once Brian approves. The drafts are `drafts.homePage`, `adultPage`, `kidsPage`, `schedulePage`, `visitPage`, `instructorsPage`, `blackBeltsPage` and `historyPage`.
+3. **Merge `tailwind-daisyui` into `main`** after Brian reviews the preview.
+4. ~~Run the daisyUI Blueprint audit.~~ Done on Dec 17, 2026. See `BLUEPRINT-AUDIT.md`: there were no code changes; every finding was a false positive or a known exception.
+
+### Older open items, not code
+
+- **Sanity webhook filter.** It should be `_type != "formSubmission"` (see SETUP.md step 6). It has never been confirmed as set.
+- **Content to confirm:**
+  - Gallery photo 2: blue or purple belt?
+  - The 1914 Kasato Maru photo.
+  - Coach bios, and a photo for Karinna Rocha.
+- **Black belt photo:** Betsy Lantner has none.
+- **Waiver wording** needs an attorney review. It still says "open mats". "Open mat" was taken off the rest of the site on Dec 17, 2026.
+
+---
+
+## Brian's rules (follow exactly)
+
+- **daisyUI components come first:** btn, card, navbar, modal, badge, input, tabs and so on. Use Tailwind utilities only for layout, spacing and what daisyUI doesn't cover.
+- **Theme tokens only:** `bg-base-100`, `text-base-content`, `btn-primary`… Never hardcoded Tailwind colors.
+- **Pre-flight:** before writing code, list the daisyUI components and CMS fields you'll use. Ask before writing raw Tailwind when the right component is unclear.
+- **Astro:** use `.astro` components with zero client JS by default. Add a `client:*` island only when it's strictly needed. The current scripts are plain `is:inline` files in `public/js/ds/`.
+- **Sanity:** fetch data with GROQ in the Astro frontmatter through `src/lib/content.ts`. Never hardcode CMS content.
+- **Never bypass the framework or system in place.** No shortcuts.
+
+### daisyUI Blueprint rules this codebase follows
+
+- **No authored CSS selectors.** `src/styles/ds.css` holds only:
+  - `@import`, `@source`, `@plugin "daisyui"` with its `include:` list
+  - `@plugin "daisyui/theme"`
+  - `@theme` tokens
+  - font-family declarations in `@layer base`
+- **Brand look in markup.** Buttons carry `text-ui uppercase`, or size + `tracking-[…]` + `uppercase`, on the element itself.
+- **No viewport-scaled type** (`vw` in font sizes). Container query units (`cqi`) are used once, on the Kids hero.
+- **No visual inline styles.** Generated effects use arbitrary utilities, e.g. `bg-[radial-gradient(...)]`.
+- **No `transition-all`. No extreme z-index;** the highest is `z-[110]`, used for the cursor and the drag cue.
+- **One theme, `esa`.** No dark mode, no theme controller.
+
+### Known exceptions, kept on purpose
+
+- `--color-belt-blue`, `--color-belt-purple` and `--color-belt-brown` are fixed `@theme` colors. They are real belt colors and must not change with a theme; the rules allow fixed colors for this.
+- Black belt photos have an inline `style="object-position:…"`. The value comes from the Sanity hotspot, so it can't be a static class.
+- The mobile Menu toggle is a `<label for="nav-drawer" role="button" tabindex="0">`, as in daisyUI's drawer pattern. axe reports it as a minor `aria-allowed-role` issue.
+- The theme's `error` / `error-content` pair (`#d9413e` / `#fff`) is 4.39:1, below 4.5:1 for small text. So form error panels use `border-error bg-base-100 text-base-content`, not `alert-error`. `text-error` is used as red text on black (`bg-secondary`) sections.
+
+---
+
+## Code map
+
+```
+src/
+  layouts/LayoutDS.astro   site frame: daisyUI drawer (mobile menu without JS), skip link, Nav, main, Footer, BackToTop
+  layouts/Shell.astro      <head>, SEO/OG, JSON-LD, window.__ESA (CMS data for scripts), script order
+  components/ds/           Nav, MobileMenu, Footer, Cta, Faqs (collapse), WeekGrid, Specs, HeadRow, RailLabel,
+                           Lines (masked headline lines; "*" line = red), Lineage, Benefits, Feature, Strip,
+                           PointsBand, BackToTop
+  components/Img.astro     Sanity image with srcset (used everywhere)
+  pages/                   index, adult-classes, kids-classes, schedule, visit-us, history, instructors,
+                           black-belts, waiver (noindex), styleguide (noindex)
+                           + sitemap.xml.ts, robots.txt.ts, llms.txt.ts
+  lib/content.ts           the only data fetching (getShared, getPage)
+  lib/format.ts            nn, br, keepHyphens, weekFromSchedule, rankedRoster, rosterForScript, scheduleForScript
+  lib/schema.ts            JSON-LD: business (SportsActivityLocation + LocalBusiness), openingHours, faqPage
+  styles/ds.css            the only stylesheet (theme + tokens + daisyUI include list)
+public/js/
+  forms.js, roster.js      shared (forms service; black belt roster with automatic degree rollover)
+  instructors-roster.js    fills coach ranks from the roster
+  ds/anim.js               page motion via data-a hooks (see below)
+  ds/schedule.js           live schedule in America/New_York, refreshed every 60s
+  ds/menu.js, top.js, smooth.js (Lenis), booking.js, waiver.js, timeline.js (History three.js),
+  ds/instructors.js        gallery carousel, lightbox dialog, pinned belt record, count-up
+  ds/black-belts.js        recalculates degrees, stripes and order in the browser
+schemas/                   Sanity content model; sanity.config.ts = Studio
+seed/content.mjs           original content; fallback when no project ID is set
+```
+
+Every page file opens with a header comment that lists the Sanity fields it uses.
+
+### Tokens (ds.css `@theme`)
+
+- **Breakpoints:** `lg` 62rem (992px), `xl` 80rem (1280px). These are the Webflow breakpoints.
+- **Fonts:** `font-heading` (Titillium), `font-body` (IBM Plex Mono, the html default), `font-quote` (Lora).
+- **Text roles:**
+  - `text-micro` 10px, `text-label` 11px, `text-ui` 13px. Each carries its own tracking and weight 600.
+  - `text-hero-sm` / `text-hero` / `text-hero-lg` are 44 / 56 / 84px.
+  - `text-title-sm` / `text-title` / `text-title-lg` / `text-title-xl` / `text-title-2xl` are 40 / 46 / 52 / 58 / 62px.
+- **Theme colors:**
+
+  | Token | Hex |
+  |---|---|
+  | `base-100` | `#fcfbfa` |
+  | `base-200` | `#f5f4ef` |
+  | `base-300` | `#eae4d7` |
+  | `base-content` | `#000` |
+  | `primary` | `#a0302e` |
+  | `secondary` | `#000` |
+  | `accent` | `#eae4d7` |
+  | `neutral` | `#231f20` |
+  | `info` | `#1b4fa0` |
+  | `error` | `#d9413e` |
+
+  All radii are 0, borders 1px, depth 0, noise 0.
+
+### daisyUI components in use (the `include:` list in ds.css)
+
+- **Base:** properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg.
+- **Components:** alert, badge, button, card, carousel, checkbox, collapse, divider, drawer, dropdown, fieldset, footer, input, link, list, menu, modal, navbar, radio, tab, textarea.
+- **Utilities:** join.
+
+**Add a component's name to `include:` before using it, or its classes won't exist.**
+
+### Animation hooks (`data-a="…"`, handled in `anim.js`)
+
+- **Hero:** `hero`, `nav`, `heroTitle` (its `line` children), `heroCta`, `heroCard`, `heroFigWrap` / `heroFig`, `corner`, `vline` / `hline`, `scrollLine`.
+- **Scroll reveals:** `split` (headline lines), `rise`, `row`, `card`, `tile`, `day`, `town`.
+- **Other:** `marquee`, `portraitWrap` / `portrait` / `badge`, `data-mag` (magnetic buttons). There's also a round cursor on fine pointers.
+- **Reveals animate `opacity`, not `autoAlpha`,** so content that hasn't animated in yet stays reachable by keyboard.
+- **Nothing runs with `prefers-reduced-motion`.**
+
+---
+
+## Gotchas
+
+- **Tailwind only generates literal class strings.**
+  - Never build a class name with `${}`. Use lookup objects with full class names instead (see `swatch` / `bar` in instructors.astro and `delays` in MobileMenu.astro).
+  - `@source "../../public/js/ds"` makes Tailwind scan classes that are set from scripts.
+- **daisyUI `list-row`** forces its children into row 1. When you set your own `grid-cols`, add `grid-flow-row *:row-start-auto`.
+- **`card-title` is flex,** which stops long titles wrapping. Add `block`.
+- **Hyphenated headline words** go through `keepHyphens()`, which wraps them in `whitespace-nowrap`. That can clip on narrow screens; the Kids hero uses container units for this reason.
+- **Preview branches don't rebuild when content is published in Sanity** (the deploy hook targets `main`). Push an empty commit to refresh a preview.
+- **Patches from Windows** may need `git apply --ignore-whitespace` (CRLF line endings).
+- **A fresh clone** needs `npm ci` before `astro build`, otherwise the build fails without saying why.
+- **Local build without a `.env`:** `PUBLIC_SANITY_PROJECT_ID=32uvoe9x npx astro build`, then serve the build output.
+- **reCAPTCHA in headless tests:** stub `window.grecaptcha`, or form tests hang.
+- **The History particles load images from cdn.sanity.io with CORS.** On localhost that fails and you only see a red sphere. Check them on the preview.
+- **Sanity Studio crashes with `useMemoCache null`** come from deployment skew: a stale tab mixing two deployments. Reload the tab.
+
+---
+
+## Running the daisyUI Blueprint audit (from Claude Code in this repo)
+
+1. Check out the branch to audit.
+2. `daisyui_setup_expert`: `workflowId: esa27-audit`, `projectRoot`: the repo's absolute path. It must be a root the MCP client exposes, which is why the audit failed from a chat session.
+3. `daisyui_rules_enforcer` with the same `workflowId`.
+4. `daisyui_quality_inspector`: `auditIntent: report_only`, files `src` and `public/js/ds` (or the `.blueprint-audit/…` equivalents). If no browser is available, pass `renderedReview: {status: 'unavailable', …}`.
+5. To fix findings: re-run with `auditIntent: fix_changes` and exact line ranges, until `_meta.finalizationAllowed` is `true`.
+
+Expect the "Known exceptions" above to come up. Document them rather than changing them, unless Brian decides otherwise.
+
+## Commands
+
+```bash
+npm ci
+npm run dev                     # http://localhost:4321
+npx astro build                 # needs PUBLIC_SANITY_PROJECT_ID (or .env)
+npx sanity deploy               # after editing schemas/ or sanity.config.ts
+git push origin tailwind-daisyui
+```
+
+Recommended checks after UI changes:
+- axe on every page at 1440 and 375px.
+- No horizontal scroll from 320 to 1920px.
+- Screenshot the changed pages at desktop and phone width.
+
+SETUP.md is the editor-facing guide (Sanity, Vercel, webhook, forms, domain). Keep it current.
