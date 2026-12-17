@@ -20,6 +20,28 @@
   tl.from(q('heroCta'), {yPercent: 60, opacity: 0, duration: 1.1}, 1);
   tl.from(q('heroCard'), {yPercent: 14, opacity: 0, duration: 1.2, stagger: 0.1}, 0.7);
 
+  // Hero cut-out: the figure wipes up into view and settles from a slight zoom, then drifts on scroll.
+  var IO = 'expo.inOut', desk = matchMedia('(min-width: 992px)').matches;
+  var figWrap = q('heroFigWrap'), fig = q('heroFig'), hero = q('hero')[0];
+  if (figWrap.length) {
+    tl.fromTo(figWrap, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: IO}, 0.4).from(fig, {scale: 1.2, duration: 2}, 0.4);
+    if (hero && desk) gsap.to(fig, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6}});
+  }
+  tl.from(q('corner'), {scale: 0, transformOrigin: 'top left', duration: 1.1}, 1.1);
+
+  // Portrait panels: wipe open when scrolled to, then a slow parallax zoom.
+  q('portraitWrap').forEach(function (pw) {
+    var opened = false;
+    var open = function () { if (opened) return; opened = true; gsap.fromTo(pw, {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: IO}); };
+    gsap.set(pw, {clipPath: 'inset(0% 0% 100% 0%)'});
+    ST.create({trigger: pw, start: 'top 85%', once: true, onEnter: open});
+    setTimeout(open, 6000);
+    var img = q('portrait', pw);
+    if (img.length) gsap.fromTo(img, {scale: 1.2, yPercent: -5}, {scale: 1.05, yPercent: 5, ease: 'none', scrollTrigger: {trigger: pw, start: 'top bottom', end: 'bottom top', scrub: true}});
+    var badge = q('badge', pw);
+    if (badge.length) gsap.from(badge, {xPercent: -101, duration: 1.1, ease: E, scrollTrigger: {trigger: pw, start: 'top 50%'}});
+  });
+
   q('split').forEach(function (h) {
     gsap.from(q('line', h), {yPercent: 118, duration: 1.3, stagger: 0.09, ease: E, scrollTrigger: {trigger: h, start: 'top 86%'}});
   });

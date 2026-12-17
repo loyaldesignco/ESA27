@@ -97,3 +97,10 @@ export function numberWord(n: number) {
   const w = n < 20 ? o[n] : n < 100 ? t[Math.floor(n / 10)] + (n % 10 ? '-' + o[n % 10] : '') : String(n)
   return w.charAt(0).toUpperCase() + w.slice(1)
 }
+
+/**
+ * Escaped text with each hyphenated word (jiu-jitsu, self-defense) kept on one line, so a
+ * narrow screen wraps before the word instead of after its hyphen. For set:html.
+ */
+export const keepHyphens = (s = '') =>
+  esc(s).replace(/(\S*[\p{L}\d]-[\p{L}\d]\S*)/gu, '<span class="whitespace-nowrap">$1</span>')

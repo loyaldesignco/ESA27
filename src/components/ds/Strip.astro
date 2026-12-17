@@ -1,0 +1,25 @@
+---
+/** "On the mat" photo strip: three captioned, numbered photos. Fields: rail, cells[] {image, label}. */
+import Img from '../Img.astro'
+import RailLabel from './RailLabel.astro'
+import {nn} from '../../lib/format'
+interface Props { rail?: string; cells?: any[] }
+const {rail, cells = []} = Astro.props
+---
+<section class="border-t border-base-content/10">
+  <div class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)]">
+    <RailLabel text={rail} />
+    <div class="grid gap-px bg-base-content/10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      {cells.map((c, i) => (
+        <figure data-a="card" class="flex flex-col bg-base-100">
+          <div class="relative h-[260px] overflow-hidden bg-base-200 sm:h-80 xl:h-[520px]">
+            <Img image={c.image} class="absolute inset-0 block size-full object-cover" sizes="(max-width: 767px) 100vw, 33vw" />
+          </div>
+          <figcaption class="flex items-center justify-between border-t border-base-content/10 px-5 py-4 text-[11px] font-semibold tracking-[.16em] uppercase">
+            <span>{c.label}</span><span class="text-micro tracking-[.18em] text-primary">{nn(i + 1)}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+---
+/** Vertical label in the left rail of a section (desktop only). */
+interface Props { text?: string }
+const {text} = Astro.props
+---
+<p aria-hidden={text ? undefined : 'true'} class="hidden rotate-180 border-r border-base-content/10 px-6 py-12 text-micro tracking-[.2em] uppercase text-base-content/60 [writing-mode:vertical-rl] lg:block">{text}</p>

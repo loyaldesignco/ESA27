@@ -1,0 +1,30 @@
+---
+/**
+ * Cream feature: copy on the left, a cut-out figure that breaks out of the top of the section,
+ * and a black callout overlapping the figure. Fields: feature {kicker, heading, copy, image, calloutTitle, calloutText}.
+ */
+import Lines from './Lines.astro'
+import Img from '../Img.astro'
+interface Props { feature: any }
+const {feature: f} = Astro.props
+---
+{f && (
+  <section data-a="feature" class="relative border-t border-base-content/10 bg-base-300">
+    <div class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_560px]">
+      <div class="hidden border-r border-base-content/10 lg:block"></div>
+      <div class="flex flex-col justify-center px-8 pt-[72px] pb-10 lg:px-10 lg:py-20 xl:px-16 xl:py-[120px]">
+        <p data-a="rise" class="text-micro tracking-[.2em] uppercase text-primary">{f.kicker}</p>
+        <h2 data-a="split" class="mt-4 max-w-[640px] font-heading text-[38px] leading-[.94] font-semibold tracking-[-.02em] uppercase sm:text-5xl sm:leading-[.94] lg:text-[52px] xl:text-[72px]"><Lines text={f.heading} /></h2>
+        <p data-a="rise" class="mt-6 max-w-[520px] text-[17px] leading-[1.7] text-base-content/60">{f.copy}</p>
+      </div>
+      <div class="relative mt-10 min-h-[480px] lg:mt-0 lg:min-h-[520px] xl:min-h-[640px]">
+        <Img image={f.image} sizes="(max-width: 991px) 100vw, 50vw"
+             class="absolute inset-0 z-[2] size-full object-contain object-bottom lg:top-[-72px] lg:bottom-[-1px] lg:left-[-80px] lg:h-[calc(100%+71px)] lg:w-[calc(100%+80px)] lg:max-w-none" />
+        <div data-a="rise" class="absolute bottom-6 left-6 z-[3] max-w-[260px] border-l-[3px] border-primary bg-secondary px-[26px] py-[22px] text-secondary-content lg:bottom-[-36px] lg:left-[-120px] xl:left-[-220px] xl:max-w-[300px]">
+          <p class="font-heading text-[30px] leading-none font-semibold uppercase">{f.calloutTitle}</p>
+          <p class="mt-2 text-[11px] font-semibold tracking-[.16em] uppercase text-secondary-content/70">{f.calloutText}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

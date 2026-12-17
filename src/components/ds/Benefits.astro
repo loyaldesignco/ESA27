@@ -1,0 +1,24 @@
+---
+/**
+ * Cream section with numbered benefit tiles. cols: 3 (Adults) or 4 (Kids, wide screens).
+ * Fields: heading, aside, items[] {title, copy}.
+ */
+import HeadRow from './HeadRow.astro'
+import {nn} from '../../lib/format'
+interface Props { heading?: string; aside?: string; items?: any[]; cols?: 3 | 4 }
+const {heading, aside, items = [], cols = 3} = Astro.props
+---
+<section class="border-t border-base-content/10 bg-base-300">
+  <div class="mx-auto max-w-[90rem] px-6 py-16 xl:px-12 xl:py-24">
+    <HeadRow heading={heading} aside={aside} />
+    <ul class:list={['mt-14 grid gap-px border border-base-content/20 bg-base-content/20', cols === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2 lg:grid-cols-3']}>
+      {items.map((t, i) => (
+        <li data-a="tile" class:list={['bg-base-100', cols === 4 ? 'min-h-60 px-7 py-8' : 'min-h-[230px] px-8 py-9']}>
+          <span class="text-[11px] font-semibold tracking-[.18em] text-primary">{nn(i + 1)}</span>
+          <h3 class:list={['mt-3.5 font-heading font-semibold uppercase', cols === 4 ? 'text-[22px]' : 'text-2xl']}>{t.title}</h3>
+          <p class:list={['mt-2.5 leading-[1.65] text-base-content/60', cols === 4 ? 'text-sm' : 'text-[15px]']}>{t.copy}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

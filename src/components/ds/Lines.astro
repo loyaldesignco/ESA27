@@ -1,14 +1,14 @@
 ---
 /**
  * Headline split into masked lines for the GSAP reveal (data-a="line" slides up out of its mask).
- * A line starting with * in Sanity is red. No daisyUI component covers this, so it is utilities only.
+ * A line starting with * in Sanity is red. Hyphenated words never break at the hyphen. No daisyUI component covers this, so it is utilities only.
  */
-import {lines} from '../../lib/format'
+import {lines, keepHyphens} from '../../lib/format'
 interface Props { text?: string }
 const {text = ''} = Astro.props
 ---
 {lines(text).map((l) => (
   <span class="block overflow-hidden pb-[.08em] -mb-[.08em]">
-    <span data-a="line" class:list={['block', l.red && 'text-primary']}>{l.text}</span>
+    <span data-a="line" class:list={['block', l.red && 'text-primary']} set:html={keepHyphens(l.text)} />
   </span>
 ))}
