@@ -104,3 +104,24 @@ export function numberWord(n: number) {
  */
 export const keepHyphens = (s = '') =>
   esc(s).replace(/(\S*[\p{L}\d]-[\p{L}\d]\S*)/gu, '<span class="whitespace-nowrap">$1</span>')
+
+/** "11:15" style hours → "11:15 AM" */
+export const clock = (h: number) => {
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60)
+  return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`
+}
+
+/** Sanity schedule → Monday–Saturday with sorted classes, for pages that render the week at build time. */
+export function weekFromSchedule(schedule: any) {
+  const days = [[1, 'monday', 'Monday'], [2, 'tuesday', 'Tuesday'], [3, 'wednesday', 'Wednesday'], [4, 'thursday', 'Thursday'], [5, 'friday', 'Friday'], [6, 'saturday', 'Saturday']] as const
+  return days.map(([d, key, label]) => ({
+    d, label,
+    classes: (schedule?.[key] || [])
+      .map((c: any) => {
+        const [h, m] = String(c.time || '0:0').split(':').map(Number)
+        const hours = h + (m || 0) / 60
+        return {h: hours, time: clock(hours), name: c.name || '', group: c.group || ''}
+      })
+      .sort((a: any, b: any) => a.h - b.h),
+  }))
+}
