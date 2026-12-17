@@ -1,6 +1,6 @@
 # ESA 2027: Emerson Souza BJJ website
 
-Handoff for Claude Code. Brian Punger (Loyal Design Co) is moving the site from a Webflow-CSS Astro build to **Tailwind CSS 4 + daisyUI 5**. That work is done on a branch and waiting for review and merge.
+Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a Webflow-CSS Astro build to **Tailwind CSS 4 + daisyUI 5**. That work was merged into `main` on Dec 17, 2026 and is live.
 
 ---
 
@@ -20,9 +20,9 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) is moving the site from 
 
 ## Where things stand
 
-- **Branch `tailwind-daisyui`** has 16 commits ahead of `main`, ending at `2152271` ("Wrap up…"). Every page is rebuilt on daisyUI and the Webflow layer is deleted.
+- **`main` is the daisyUI build.** `tailwind-daisyui` was fast-forwarded into it on Dec 17, 2026 (at `83f5f53`). Every page is rebuilt on daisyUI and the Webflow layer is deleted. Do new work on `main` or a feature branch.
 - **Preview:** `esa27-git-tailwind-daisyui-loyaldesigncos-projects.vercel.app`. It sits behind Vercel SSO, so you have to be signed in.
-- **`main` is unchanged.** It is still the Webflow-CSS build at `ceed7aa`.
+- **Rollback point:** before the merge, `main` was the Webflow-CSS build at `ceed7aa`.
 - **Work happens in Claude Code in Brian's local clone** (`C:\Users\brian_loyal\Documents\Github\ESA27`), which is checked out on `tailwind-daisyui`. Edit, build and commit there directly; no more `.patch` files from chat sessions.
 
 ### Checks already passed on the branch
@@ -45,7 +45,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) is moving the site from 
    - The JSON-LD `openingHoursSpecification` is computed from the class times instead (`src/lib/schema.ts`, `openingHours()`: first class start to last class start plus one hour). That gives Saturday 11:15–12:15, for example.
    - Brian has to pick which one Google should see.
 2. **Shorter meta descriptions.** All 8 pages have drafts in Sanity at 141–153 characters; the published ones run up to 271. Publish them with the Sanity MCP `publish_documents` once Brian approves. The drafts are `drafts.homePage`, `adultPage`, `kidsPage`, `schedulePage`, `visitPage`, `instructorsPage`, `blackBeltsPage` and `historyPage`.
-3. **Merge `tailwind-daisyui` into `main`** after Brian reviews the preview.
+3. ~~Merge `tailwind-daisyui` into `main`.~~ Done on Dec 17, 2026.
 4. ~~Run the daisyUI Blueprint audit.~~ Done on Dec 17, 2026. See `BLUEPRINT-AUDIT.md`: there were no code changes; every finding was a false positive or a known exception.
 
 ### Older open items, not code
