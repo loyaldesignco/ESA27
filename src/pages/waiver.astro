@@ -107,7 +107,7 @@ const radio = 'radio radio-primary radio-xs rounded-none border-base-content/25 
             </div>
           </form>
           <div data-done role="status" tabindex="-1" hidden class="alert rounded-none border-primary bg-base-100 px-5 py-6 text-[15px] text-base-content"><span>{p.successMessage}</span></div>
-          <div data-fail role="alert" hidden class="alert alert-error mt-4 rounded-none"><span>{p.errorMessage} <a href={tel(s.phoneDial)} class="link">{s.phone}</a></span></div>
+          <div data-fail role="alert" hidden class="alert mt-4 rounded-none border-error bg-base-100 px-5 py-6 text-[15px] text-base-content"><span>{p.errorMessage} <a href={tel(s.phoneDial)} class="link">{s.phone}</a></span></div>
         </div>
       </div>
     </div>

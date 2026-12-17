@@ -1,8 +1,7 @@
 ---
 /**
- * Everything both layouts share: <head>, SEO, JSON-LD, CMS data for the page scripts, script order.
- * It imports no CSS: Layout.astro (Webflow CSS) and LayoutDS.astro (Tailwind + daisyUI) add their own,
- * so the two stylesheets never load on the same page. The nav comes in through the "nav" slot.
+ * The document shell under LayoutDS: <head>, SEO, JSON-LD, CMS data for the page scripts, script order.
+ * It imports no CSS (LayoutDS brings ds.css) and writes no body markup of its own.
  */
 import {rosterForScript, scheduleForScript} from '../lib/format'
 import {src} from '../lib/image'
@@ -18,21 +17,16 @@ interface Props {
   /** data merged into window.__ESA for page scripts */
   data?: Record<string, unknown>
   noindex?: boolean
-  /** render the site nav (off for the styleguide) */
-  nav?: boolean
-  /** class on the wrapper around nav + main */
-  pageClass?: string
-  /** the layout writes the whole body itself (LayoutDS) */
-  bare?: boolean
 }
 
-const {shared, seo = {}, gsap = true, jsonLd = [], data = {}, noindex = false, nav = true, pageClass, bare = false} = Astro.props
+const {shared, seo = {}, gsap = true, jsonLd = [], data = {}, noindex = false} = Astro.props
 const {settings: s, schedule, roster} = shared
 const title = seo.title || s.siteName
 const description = seo.description || ''
 const siteUrl = (s.siteUrl || Astro.site?.toString() || '').replace(/\/$/, '')
 const canonical = siteUrl ? siteUrl + (Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')) : undefined
-const ogImage = src(seo.image || s.shareImage, 1200)
+// Share image: the page's SEO image, else Settings → share image, else the academy group photo.
+const ogImage = src(seo.image || s.shareImage, 1200) || '/og-default.jpg'
 const ogImageAbs = ogImage && ogImage.startsWith('/') ? siteUrl + ogImage : ogImage
 
 const ESA = {
@@ -55,7 +49,7 @@ const ESA = {
   },
   ...data,
 }
-const ld = [withContext(business(s, schedule)), ...jsonLd]
+const ld = [withContext(business(s, schedule, siteUrl)), ...jsonLd]
 ---
 <!doctype html>
 <html lang="en">
@@ -72,33 +66,26 @@ const ld = [withContext(business(s, schedule)), ...jsonLd]
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImageAbs && <meta property="og:image" content={ogImageAbs} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://use.typekit.net" crossorigin />
 
-    <!-- Adobe Fonts kit (Titillium Web, IBM Plex Sans, Lora) -->
+    <!-- Adobe Fonts kit (Titillium Web, IBM Plex Mono, Lora) -->
     <script is:inline src="https://use.typekit.net/poh0yjf.js"></script>
     <script is:inline>try{Typekit.load();}catch(e){}</script>
-    <script is:inline>!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
 
     <!-- CMS data for the page scripts -->
     <script is:inline define:vars={{ESA}}>window.__ESA = ESA;</script>
-    {!bare && <script is:inline src="/js/back-to-top.js"></script>}
     <script is:inline src="/js/roster.js"></script>
     <slot name="head" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body>
-    {bare ? <slot /> : nav ? (
-      <div class={pageClass}>
-        <slot name="nav" />
-        <main id="main"><slot /></main>
-      </div>
-    ) : <slot />}
-    <slot name="after-page" />
+    <slot />
 
     <script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script is:inline src="/js/site.js"></script>
+    <script is:inline src="/js/ds/smooth.js"></script>
     {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>}
     {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>}
     <slot name="scripts" />

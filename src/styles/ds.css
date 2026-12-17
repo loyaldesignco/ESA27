@@ -1,8 +1,5 @@
 /*
  * ESA design system: Tailwind 4 + daisyUI 5.
- * Pages move onto this one at a time (they use LayoutDS.astro). Until every page has moved,
- * the Webflow CSS stays in place for the rest (Layout.astro), and the two never load together.
- *
  * Rules (daisyUI Blueprint): daisyUI components first (btn, card, navbar, collapse, badge, input...),
  * Tailwind utilities for layout and spacing, colors only through theme tokens, and no authored
  * selectors: this file holds only imports, the theme, @theme tokens and font declarations.
@@ -15,6 +12,10 @@
 /* No built-in themes: the site has one theme, "esa" below. */
 @plugin "daisyui" {
   themes: false;
+  /* Only what the site uses (daisyUI otherwise ships every component). Add a name here before using a new one. */
+  include: properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg,
+    alert, badge, button, card, carousel, checkbox, collapse, divider, drawer, dropdown, fieldset, footer,
+    input, link, list, menu, modal, navbar, radio, tab, textarea, join;
 }
 
 /* Made in the daisyUI theme generator (Dec 2026) from the Webflow site's variables. */

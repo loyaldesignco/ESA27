@@ -1,6 +1,6 @@
 # ESA 2027 — Setup guide (Astro + Sanity + Vercel)
 
-This is the Emerson Souza BJJ site rebuilt from the Webflow export. It looks and animates the same; the difference is that content now lives in **Sanity** (the CMS) and the site is hosted on **Vercel**.
+This is the Emerson Souza BJJ site, first rebuilt from the Webflow export and now built on **Tailwind CSS 4 + daisyUI 5**. Content lives in **Sanity** (the CMS) and the site is hosted on **Vercel**.
 
 **How the pieces fit**
 
@@ -131,9 +131,12 @@ npm run build      # static build → .vercel/output
 npx sanity deploy  # publish Studio changes to souzabjj.sanity.studio (after editing schemas/ or sanity.config.ts)
 ```
 
-- `src/pages/*.astro` — one file per page; markup is the Webflow export's, class for class.
-- `src/styles/` — the Webflow CSS untouched, plus `embeds.css` (code that lived in Webflow embeds).
-- `public/js/` — the original GSAP / Lenis / three.js scripts, now reading CMS data from `window.__ESA` instead of hardcoded arrays. jQuery and webflow.js were dropped (the site used no Webflow interactions).
+- `src/pages/*.astro` — one file per page, built from daisyUI components + Tailwind utilities. Each file's header comment lists the Sanity fields it uses. `/styleguide` (not indexed) shows the theme and components.
+- `src/layouts/LayoutDS.astro` (page frame: nav, mobile menu drawer, footer) and `Shell.astro` (head, SEO, JSON-LD, scripts).
+- `src/components/ds/` — shared sections (Cta, Faqs, WeekGrid, Specs, PointsBand…).
+- `src/styles/ds.css` — the only stylesheet: the `esa` daisyUI theme, `@theme` tokens (fonts, type sizes, belt colors) and the list of daisyUI components in use (`include:`). Add a component's name there before using it. No custom CSS selectors (daisyUI Blueprint rules): styling goes in markup.
+- `public/js/ds/` — page scripts (GSAP / Lenis / three.js, live schedule, forms), reading CMS data from `window.__ESA`. `public/js/forms.js` and `roster.js` are shared.
+- `/sitemap.xml`, `/robots.txt` and `/llms.txt` are generated from Sanity at build time.
 - `schemas/` — Sanity content model. `sanity.config.ts` — Studio layout.
 - `seed/content.mjs` — the original content; also the fallback when no Project ID is set.
 - `src/lib/content.ts` — the only place pages fetch data.

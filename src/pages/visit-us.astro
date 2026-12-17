@@ -84,7 +84,7 @@ const fieldLabel = 'mt-3.5 mb-2 block text-xs font-semibold tracking-[.1em] uppe
           <button type="submit" class="btn btn-primary btn-lg mt-[22px] h-14 px-9 text-ui uppercase disabled:cursor-wait disabled:opacity-60">{p.formButton}</button>
         </form>
         <div data-done role="status" hidden class="alert mt-2 rounded-none border-primary bg-base-100 px-5 py-6 text-[15px] text-base-content"><span>{gf.successMessage}</span></div>
-        <div data-fail role="alert" hidden class="alert alert-error mt-4 rounded-none"><span>{gf.errorMessage}</span></div>
+        <div data-fail role="alert" hidden class="alert mt-4 rounded-none border-error bg-base-100 px-5 py-6 text-[15px] text-base-content"><span>{gf.errorMessage}</span></div>
       </div>
       <p class="mt-4 text-xs leading-[1.6] text-base-content/60">{p.formNote} <a href={tel(s.phoneDial)} class="link text-primary">{s.phone}</a>.</p>
     </div>

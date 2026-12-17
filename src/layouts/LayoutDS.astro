@@ -1,7 +1,6 @@
 ---
 /**
- * Design-system layout: Tailwind 4 + daisyUI 5 with the "esa" theme (src/styles/ds.css).
- * Pages switch to this layout one at a time; it never loads the Webflow CSS.
+ * The site layout: Tailwind 4 + daisyUI 5 with the "esa" theme (src/styles/ds.css).
  * The whole page sits in a daisyUI drawer, so the mobile menu works without a script.
  */
 import '../styles/ds.css'
@@ -14,7 +13,7 @@ import BackToTop from '../components/ds/BackToTop.astro'
 const props = Astro.props
 const s = props.shared.settings
 ---
-<Shell {...props} bare>
+<Shell {...props}>
   <div class="group/drawer drawer drawer-end">
     <input id="nav-drawer" type="checkbox" class="drawer-toggle" tabindex="-1" aria-hidden="true" />
     <div class="drawer-content min-h-screen overflow-x-clip bg-base-100 font-body text-base-content">

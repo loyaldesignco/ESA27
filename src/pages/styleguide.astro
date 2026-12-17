@@ -1,10 +1,77 @@
 ---
-/** Internal design-system reference, carried over from Webflow as-is (not CMS-managed, not indexed). */
-import Layout from '../layouts/Layout.astro'
+/**
+ * Internal design-system reference (not CMS-managed, not indexed): the "esa" theme colors, type tokens
+ * and the daisyUI components the site uses, as they render with the theme.
+ */
+import LayoutDS from '../layouts/LayoutDS.astro'
 import {getShared} from '../lib/content'
-import body from '../styleguide-body.html?raw'
 const shared = await getShared()
+const colors = [
+  ['base-100', 'bg-base-100 text-base-content'], ['base-200', 'bg-base-200 text-base-content'], ['base-300', 'bg-base-300 text-base-content'],
+  ['base-content', 'bg-base-content text-base-100'], ['primary', 'bg-primary text-primary-content'], ['secondary', 'bg-secondary text-secondary-content'],
+  ['accent', 'bg-accent text-accent-content'], ['neutral', 'bg-neutral text-neutral-content'], ['info', 'bg-info text-info-content'],
+  ['error', 'bg-error text-error-content'], ['belt-blue', 'bg-belt-blue text-base-100'], ['belt-purple', 'bg-belt-purple text-base-100'], ['belt-brown', 'bg-belt-brown text-base-100'],
+]
+const type = [
+  ['text-hero-lg', 'font-heading text-hero-lg font-semibold uppercase', 'Hero 84'], ['text-hero', 'font-heading text-hero font-semibold uppercase', 'Hero 56'],
+  ['text-hero-sm', 'font-heading text-hero-sm font-semibold uppercase', 'Hero 44'], ['text-title-2xl', 'font-heading text-title-2xl font-semibold uppercase', 'Title 62'],
+  ['text-title-xl', 'font-heading text-title-xl font-semibold uppercase', 'Title 58'], ['text-title-lg', 'font-heading text-title-lg font-semibold uppercase', 'Title 52'],
+  ['text-title', 'font-heading text-title font-semibold uppercase', 'Title 46'], ['text-title-sm', 'font-heading text-title-sm font-semibold uppercase', 'Title 40'],
+  ['text-ui', 'text-ui uppercase', 'UI label 13'], ['text-label', 'text-label uppercase text-primary', 'Kicker 11'], ['text-micro', 'text-micro uppercase', 'Micro 10'],
+  ['font-quote', 'font-quote text-2xl italic', 'Quote, Lora italic'],
+]
 ---
-<Layout shared={shared} seo={{title: 'Styleguide | Emerson Souza Brazilian Jiu-Jitsu', description: 'Internal design system reference for the Emerson Souza Brazilian Jiu-Jitsu website.'}} gsap={false} nav={false} noindex>
-  <Fragment set:html={body} />
-</Layout>
+<LayoutDS shared={shared} seo={{title: 'Styleguide | Emerson Souza Brazilian Jiu-Jitsu', description: 'Internal design system reference for the Emerson Souza Brazilian Jiu-Jitsu website.'}} noindex>
+  <div class="mx-auto max-w-[90rem] px-6 py-16 lg:px-12">
+    <p class="text-label uppercase text-primary">Internal</p>
+    <h1 class="mt-4 font-heading text-hero-sm font-semibold uppercase md:text-hero">Styleguide</h1>
+    <p class="mt-4 max-w-xl text-base-content/60">The "esa" daisyUI theme (src/styles/ds.css) and the components the site uses. Everything below renders from the same tokens as the pages.</p>
+
+    <h2 class="mt-16 font-heading text-title-sm font-semibold uppercase">Colors</h2>
+    <ul class="mt-6 grid grid-cols-2 gap-px border border-base-content/10 bg-base-content/10 sm:grid-cols-3 lg:grid-cols-5">
+      {colors.map(([name, cls]) => <li class:list={['flex h-28 items-end p-4 text-2xl font-semibold', cls]}>{name}</li>)}
+    </ul>
+
+    <h2 class="mt-16 font-heading text-title-sm font-semibold uppercase">Type</h2>
+    <dl class="mt-6 border-b border-base-content/10">
+      {type.map(([token, cls, label]) => (
+        <div class="grid items-baseline gap-2 border-t border-base-content/10 py-5 md:grid-cols-[200px_minmax(0,1fr)]">
+          <dt class="text-xs text-base-content/60">{token}</dt>
+          <dd class:list={['min-w-0 break-words', cls]}>{label}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-16 font-heading text-title-sm font-semibold uppercase">Buttons</h2>
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <a href="#" class="btn btn-primary btn-lg h-[54px] px-7 text-ui uppercase">Primary</a>
+      <a href="#" class="btn btn-secondary btn-lg h-[54px] px-7 text-ui uppercase">Secondary</a>
+      <a href="#" class="btn btn-outline btn-lg h-[54px] px-7 text-ui uppercase">Outline</a>
+      <a href="#" class="text-ui border-b border-base-content pb-[3px] uppercase hover:text-primary">Text link</a>
+    </div>
+
+    <h2 class="mt-16 font-heading text-title-sm font-semibold uppercase">Components</h2>
+    <div class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div class="card card-border border-base-content/10">
+        <div class="card-body">
+          <span class="badge rounded-none border-primary text-[10px] font-semibold tracking-[.16em] uppercase text-primary">Badge</span>
+          <h3 class="card-title block font-heading text-[26px] font-semibold uppercase">Card</h3>
+          <p class="text-base-content/60">card, card-border and card-body with the theme's square corners.</p>
+        </div>
+      </div>
+      <fieldset class="fieldset gap-0 p-0">
+        <label for="sg-input" class="mb-2 block text-xs font-semibold tracking-[.1em] uppercase text-base-content/60">Input</label>
+        <input id="sg-input" class="input h-[52px] w-full border-base-content/20 bg-base-100 text-[15px] focus:border-primary focus:outline-none" placeholder="Your name" />
+        <label class="mt-4 flex cursor-pointer items-center gap-3.5 border border-base-content/20 px-4 py-[18px] has-checked:border-primary">
+          <input type="radio" name="sg" class="radio radio-primary radio-xs rounded-none border-base-content/25 before:rounded-none" checked />
+          <span class="text-sm font-semibold">Radio</span>
+        </label>
+      </fieldset>
+      <details class="collapse collapse-plus rounded-none border border-base-content/10" open>
+        <summary class="collapse-title font-heading text-xl font-semibold uppercase">Collapse</summary>
+        <div class="collapse-content text-base-content/60"><p>Used for the FAQs.</p></div>
+      </details>
+      <div role="status" class="alert rounded-none border-primary bg-base-100 px-5 py-6"><span>Alert, used for form results.</span></div>
+    </div>
+  </div>
+</LayoutDS>

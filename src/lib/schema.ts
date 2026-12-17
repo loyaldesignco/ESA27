@@ -31,11 +31,14 @@ export function openingHours(schedule: any) {
   })
 }
 
-export function business(s: any, schedule: any) {
+export function business(s: any, schedule: any, siteUrl = '') {
   return {
     '@type': ['SportsActivityLocation', 'LocalBusiness'],
     name: s.siteName,
     url: s.siteUrl,
+    image: siteUrl ? `${siteUrl}/og-default.jpg` : undefined,
+    logo: siteUrl ? `${siteUrl}/images/logo-black.svg` : undefined,
+    hasMap: s.mapQuery ? `https://www.google.com/maps?q=${encodeURIComponent(s.mapQuery)}` : undefined,
     telephone: s.phoneDial ? `+${String(s.phoneDial).replace(/\D/g, '')}` : undefined,
     email: s.email,
     address: address(s),
