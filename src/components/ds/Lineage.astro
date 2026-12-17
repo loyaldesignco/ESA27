@@ -1,0 +1,17 @@
+---
+/** Numbered lineage list (label = name, value = note). */
+import {nn} from '../../lib/format'
+interface Props { rows?: any[] }
+const {rows = []} = Astro.props
+---
+<ol class="border-b border-base-content/10">
+  {rows.map((r, i) => (
+    <li data-a="row" class="grid grid-cols-[52px_minmax(0,1fr)] items-baseline gap-5 border-t border-base-content/10 py-5">
+      <span class="text-[11px] font-semibold tracking-[.18em] text-primary">{nn(i + 1)}</span>
+      <div>
+        <p class="font-heading text-[22px] font-semibold uppercase">{r.label}</p>
+        <p class="mt-[3px] text-[13px] leading-[1.6] text-base-content/60">{r.value}</p>
+      </div>
+    </li>
+  ))}
+</ol>

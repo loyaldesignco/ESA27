@@ -1,7 +1,7 @@
 window.addEventListener('load',function(){
 var gsap=window.gsap,col=document.querySelector('[data-a="events"]');
 if(!gsap||!col||!matchMedia('(pointer: fine)').matches)return;
-var tag=document.createElement('div');
+var tag=document.createElement('div');tag.setAttribute('aria-hidden','true');
 tag.innerHTML='<span style="display:block;font-size:14px;line-height:1">\u2191</span><span style="display:block;margin:3px 0">Drag</span><span style="display:block;font-size:14px;line-height:1">\u2193</span>';
 tag.style.cssText='position:fixed;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 22px;border-radius:50%;background:#a0302e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 10px/1 "IBM Plex Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;z-index:9999;opacity:0;transform:scale(.4)';
 document.body.appendChild(tag);
