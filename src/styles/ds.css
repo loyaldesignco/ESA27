@@ -101,6 +101,9 @@
   --text-title-xl: 58px;
   --text-title-xl--line-height: 0.98;
   --text-title-xl--letter-spacing: -0.02em;
+  --text-title-2xl: 62px;
+  --text-title-2xl--line-height: 0.98;
+  --text-title-2xl--letter-spacing: -0.02em;
 }
 
 @layer base {

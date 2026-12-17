@@ -1,10 +1,14 @@
 ---
-/** Section heading on the left, short uppercase aside on the right (stacked on phones). */
+/** Section heading (with an optional eyebrow) on the left, short uppercase aside on the right (stacked on phones). */
 import Lines from './Lines.astro'
-interface Props { heading?: string; aside?: string }
-const {heading, aside} = Astro.props
+/* wide: a one-line heading (no width cap) at a steady 46px from tablet up. */
+interface Props { heading?: string; aside?: string; eyebrow?: string; wide?: boolean }
+const {heading, aside, eyebrow, wide = false} = Astro.props
 ---
 <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-  <h2 data-a="split" class="max-w-[640px] font-heading text-title-sm font-semibold uppercase xl:text-title-lg"><Lines text={heading} /></h2>
+  <div>
+    {eyebrow && <p class="mb-3 text-label uppercase text-primary">{eyebrow}</p>}
+    <h2 data-a="split" class:list={['font-heading text-title-sm font-semibold uppercase', wide ? 'lg:text-title' : 'max-w-[640px] xl:text-title-lg']}><Lines text={heading} /></h2>
+  </div>
   {aside && <p class="max-w-[360px] text-xs leading-[1.8] tracking-[.08em] uppercase text-base-content/60">{aside}</p>}
 </div>
