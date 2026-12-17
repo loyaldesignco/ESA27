@@ -188,7 +188,7 @@ Every page file opens with a header comment that lists the Sanity fields it uses
 1. Check out the branch to audit.
 2. `daisyui_setup_expert`: `workflowId: esa27-audit`, `projectRoot`: the repo's absolute path. It must be a root the MCP client exposes, which is why the audit failed from a chat session.
 3. `daisyui_rules_enforcer` with the same `workflowId`.
-4. `daisyui_quality_inspector`: `auditIntent: report_only`, files `src` and `public/js/ds` (or the `.blueprint-audit/…` equivalents). If no browser is available, pass `renderedReview: {status: 'unavailable', …}`.
+4. `daisyui_quality_inspector`: `auditIntent: report_only`, files `src` and `public/js/ds`. If no browser is available, pass `renderedReview: {status: 'unavailable', …}`.
 5. To fix findings: re-run with `auditIntent: fix_changes` and exact line ranges, until `_meta.finalizationAllowed` is `true`.
 
 Expect the "Known exceptions" above to come up. Document them rather than changing them, unless Brian decides otherwise.
