@@ -4,7 +4,7 @@
  * Fields: historyPage.kicker, headline, lead, kanji[] {glyph, title, copy}, timelineLabel,
  * events[] {year, stageName, place, title, body, image, keyWhite}, quoteKicker, quote, quoteCopy,
  * lineageRail, lineageHeading, lineageCopy, lineageLink {label, href}, lineage[] {label, value}, cta, seo.
- * Timeline motion: /js/ds/timeline.js (three.js particles) and /js/history-drag.js (drag cue).
+ * Timeline motion and drag cue: /js/ds/timeline.js (three.js particles).
  */
 import LayoutDS from '../layouts/LayoutDS.astro'
 import Lines from '../components/ds/Lines.astro'
@@ -138,6 +138,5 @@ const year = 'h-[52px] font-heading text-[44px] leading-[1.1] font-semibold trac
     <script is:inline src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script is:inline src="/js/ds/anim.js"></script>
     <script is:inline src="/js/ds/timeline.js"></script>
-    <script is:inline src="/js/history-drag.js"></script>
   </Fragment>
 </LayoutDS>

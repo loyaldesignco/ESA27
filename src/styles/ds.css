@@ -3,8 +3,10 @@
  * Pages move onto this one at a time (they use LayoutDS.astro). Until every page has moved,
  * the Webflow CSS stays in place for the rest (Layout.astro), and the two never load together.
  *
- * Rules: daisyUI components first (btn, card, navbar, collapse, badge, tabs, input...),
- * Tailwind utilities for layout and spacing only, colors only through theme tokens.
+ * Rules (daisyUI Blueprint): daisyUI components first (btn, card, navbar, collapse, badge, input...),
+ * Tailwind utilities for layout and spacing, colors only through theme tokens, and no authored
+ * selectors: this file holds only imports, the theme, @theme tokens and font declarations.
+ * Buttons get the brand look in markup: `text-ui uppercase` (or size + tracking + uppercase).
  */
 @import "tailwindcss";
 /* Classes set by the design-system scripts. */
@@ -53,7 +55,8 @@
 
 /*
  * Tokens daisyUI has no slot for. Fonts come from the Adobe Fonts kit loaded in the layout.
- * Belt colors are used only by the competition record and the black belt roster.
+ * Belt colors are real belt colors (they must not change with a theme), used only by the competition
+ * record and the black belt roster.
  */
 @theme {
   /* Same breakpoints as the Webflow build: tablet 768, desktop 992, wide 1280. */
@@ -76,7 +79,7 @@
   --text-label--letter-spacing: 0.2em;
   --text-label--font-weight: 600;
   --text-ui: 13px;
-  --text-ui--letter-spacing: 0.12em;
+  --text-ui--letter-spacing: 0.14em;
   --text-ui--font-weight: 600;
 
   /* Display sizes (Titillium, uppercase, tight). Hero: 44 / 56 / 84. Titles: 40 / 46 / 52 / 58. */
@@ -115,18 +118,5 @@
   }
   blockquote {
     font-family: var(--font-quote);
-  }
-}
-
-/*
- * Brand customization of daisyUI's button: the site's buttons are uppercase, letter-spaced body font.
- * Size, color and state still come from daisyUI (btn-primary, btn-outline, btn-lg...).
- */
-@layer components {
-  .btn {
-    font-family: var(--font-body);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-weight: 600;
   }
 }

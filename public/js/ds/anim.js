@@ -89,7 +89,7 @@
   if (matchMedia('(pointer: fine)').matches) {
     var c = document.createElement('div');
     c.setAttribute('aria-hidden', 'true');
-    c.className = 'pointer-events-none fixed top-0 left-0 z-[9999] -mt-[5px] -ml-[5px] size-2.5 rounded-full border border-primary bg-primary opacity-0';
+    c.className = 'pointer-events-none fixed top-0 left-0 z-[110] -mt-[5px] -ml-[5px] size-2.5 rounded-full border border-primary bg-primary opacity-0';
     document.body.appendChild(c);
     var cx = gsap.quickTo(c, 'x', {duration: 0.45, ease: 'power3'}), cy = gsap.quickTo(c, 'y', {duration: 0.45, ease: 'power3'}), big = false;
     window.addEventListener('mousemove', function (e) {

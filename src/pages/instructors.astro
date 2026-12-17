@@ -110,7 +110,7 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
     <div class="modal-box grid h-full max-h-none w-full max-w-none grid-rows-[64px_minmax(0,1fr)_auto] rounded-none bg-secondary px-5 pt-0 pb-6 text-secondary-content shadow-none lg:px-12 lg:pb-10">
       <div class="flex items-center justify-between">
         <p class={`${micro} tracking-[.2em] text-secondary-content/60`}>{p.galleryKicker}</p>
-        <form method="dialog"><button class="btn btn-outline btn-sm h-10 border-secondary-content/30 px-4 text-[11px] text-secondary-content hover:border-primary hover:bg-primary">Close ✕</button></form>
+        <form method="dialog"><button class="btn btn-outline btn-sm h-10 border-secondary-content/30 px-4 text-[11px] font-semibold tracking-[.18em] uppercase text-secondary-content hover:border-primary hover:bg-primary">Close ✕</button></form>
       </div>
       <div class="relative flex min-h-0 items-center justify-center">
         <img data-a="lbImg" src="" alt="" class="block max-h-full max-w-full object-contain" />
@@ -143,9 +143,9 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
           {belts.map((b: any, i: number) => (
             <li data-a="beltPanel" class="grid border border-secondary-content/15 md:grid-cols-[180px_minmax(0,1fr)] lg:min-h-[460px] lg:w-[620px] lg:grid-cols-[200px_minmax(0,1fr)] xl:w-[760px] xl:grid-cols-[260px_minmax(0,1fr)]">
               <div data-a="beltSwatch" class:list={['relative flex min-h-40 flex-col justify-between py-5 md:py-7', swatch[b.belt] || 'bg-neutral']}>
-                <div aria-hidden="true" data-a="beltDim" class="absolute inset-0 bg-black opacity-0"></div>
-                <div aria-hidden="true" class="absolute inset-y-0 right-0 w-10 bg-black/20">
-                  <div class:list={['absolute inset-x-0 bottom-9 flex h-[120px] flex-col justify-center gap-2', b.belt === 'black' ? 'bg-primary' : 'bg-black']}>
+                <div aria-hidden="true" data-a="beltDim" class="absolute inset-0 bg-secondary opacity-0"></div>
+                <div aria-hidden="true" class="absolute inset-y-0 right-0 w-10 bg-secondary/20">
+                  <div class:list={['absolute inset-x-0 bottom-9 flex h-[120px] flex-col justify-center gap-2', b.belt === 'black' ? 'bg-primary' : 'bg-secondary']}>
                     {Array.from({length: b.stripes ?? 4}).map(() => <div data-a="beltStripe" class="h-1.5 origin-left bg-base-100"></div>)}
                   </div>
                 </div>

@@ -41,7 +41,7 @@ const ld = {
       <p data-a="rise" class="text-label uppercase text-primary">{p.kicker}</p>
       <h1 data-a="heroTitle" class="mt-[18px] font-heading text-hero-sm font-semibold uppercase md:text-hero xl:text-hero-lg"><Lines text={p.headline} /></h1>
       <div data-a="heroCta" class="mt-10 flex flex-col items-start gap-[18px] md:flex-row md:items-center md:gap-[22px]">
-        {p.primaryButton?.label && <a data-mag="1" href={p.primaryButton.href} class="btn btn-primary btn-lg h-[54px] px-7 text-ui">{p.primaryButton.label}</a>}
+        {p.primaryButton?.label && <a data-mag="1" href={p.primaryButton.href} class="btn btn-primary btn-lg h-[54px] px-7 text-ui uppercase">{p.primaryButton.label}</a>}
         {p.secondaryButton?.label && <a href={p.secondaryButton.href} class="text-ui border-b border-base-content pb-[3px] uppercase hover:text-primary">{p.secondaryButton.label}</a>}
       </div>
     </div>

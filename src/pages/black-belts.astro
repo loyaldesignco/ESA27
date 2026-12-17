@@ -75,7 +75,7 @@ const filters = [{id: 'bb-all', label: 'All'}, {id: 'bb-deg', label: 'Degreed'},
           <legend class="sr-only">Show black belts</legend>
           {filters.map((f, i) => (
             <input type="radio" name="bb-filter" id={f.id} aria-label={f.label} checked={i === 0}
-                   class="btn btn-outline h-auto min-h-0 border-base-content/20 px-4 py-[11px] text-[11px] tracking-[.16em] checked:border-primary checked:bg-primary checked:text-primary-content" />
+                   class="btn btn-outline h-auto min-h-0 border-base-content/20 px-4 py-[11px] text-[11px] font-semibold tracking-[.16em] uppercase checked:border-primary checked:bg-primary checked:text-primary-content" />
           ))}
         </fieldset>
       </div>

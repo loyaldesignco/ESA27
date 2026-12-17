@@ -81,7 +81,7 @@ const fieldLabel = 'mt-3.5 mb-2 block text-xs font-semibold tracking-[.1em] uppe
             ))}
           </fieldset>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] size-px opacity-0" />
-          <button type="submit" class="btn btn-primary btn-lg mt-[22px] h-14 px-9 text-ui disabled:cursor-wait disabled:opacity-60">{p.formButton}</button>
+          <button type="submit" class="btn btn-primary btn-lg mt-[22px] h-14 px-9 text-ui uppercase disabled:cursor-wait disabled:opacity-60">{p.formButton}</button>
         </form>
         <div data-done role="status" hidden class="alert mt-2 rounded-none border-primary bg-base-100 px-5 py-6 text-[15px] text-base-content"><span>{gf.successMessage}</span></div>
         <div data-fail role="alert" hidden class="alert alert-error mt-4 rounded-none"><span>{gf.errorMessage}</span></div>
@@ -98,7 +98,7 @@ const fieldLabel = 'mt-3.5 mb-2 block text-xs font-semibold tracking-[.1em] uppe
         <h2 data-a="split" class="mt-3.5 max-w-[560px] font-heading text-title-sm font-semibold uppercase xl:text-title-lg"><Lines text={p.academyHeading} /></h2>
         <Specs rows={contactRows} class="mt-9" />
         <div data-a="rise" class="mt-9 flex flex-wrap items-center gap-x-[22px] gap-y-4">
-          <a data-mag="1" href={s.directionsUrl} class="btn btn-primary btn-lg h-[54px] px-7 text-ui">{p.directionsLabel}</a>
+          <a data-mag="1" href={s.directionsUrl} class="btn btn-primary btn-lg h-[54px] px-7 text-ui uppercase">{p.directionsLabel}</a>
           <a href={tel(s.phoneDial)} class="text-ui whitespace-nowrap border-b border-base-content pb-[3px] uppercase hover:text-primary">{s.phone}</a>
         </div>
       </div>

@@ -41,9 +41,9 @@ const social = [
       </div>
 
       <div class="relative z-[3] lg:col-start-1 lg:row-start-1 lg:flex lg:max-w-[520px] lg:flex-col lg:pt-[88px] lg:pb-[22px] xl:max-w-[660px]">
-        <h1 data-a="heroTitle" class="font-heading text-[min(56px,15vw)] leading-[.92] font-semibold tracking-[-.02em] uppercase lg:text-[64px] xl:text-[94px]"><Lines text={p.heroHeadline} /></h1>
+        <h1 data-a="heroTitle" class="font-heading text-hero-sm leading-[.92] sm:text-hero font-semibold tracking-[-.02em] uppercase lg:text-[64px] xl:text-[94px]"><Lines text={p.heroHeadline} /></h1>
         <div data-a="heroCta" class="mt-10 flex flex-wrap items-center gap-[18px] md:gap-[22px]">
-          <a data-mag="1" href="/visit-us" class="btn btn-primary btn-lg h-[54px] px-7 text-ui">{p.heroButton}</a>
+          <a data-mag="1" href="/visit-us" class="btn btn-primary btn-lg h-[54px] px-7 text-ui uppercase">{p.heroButton}</a>
           <img src="/images/googlereviews.svg" width="210" height="74" alt="Google rating 5.0 from 40 reviews" class="h-auto w-[210px] max-w-full" />
         </div>
         {social.length > 0 && (
@@ -164,7 +164,7 @@ const social = [
         <div class="divider my-[26px] h-px before:h-px after:h-px before:bg-base-content/10 after:bg-base-content/10"></div>
         <p class="text-label uppercase text-base-content/60">{p.firstClassLabel}</p>
         <p class="mt-2.5 text-[15px] leading-[1.65] text-base-content/60">{p.firstClassCopy}</p>
-        <a data-mag="1" href="/visit-us" class="btn btn-primary btn-block btn-lg mt-6 text-ui">{p.firstClassButton}</a>
+        <a data-mag="1" href="/visit-us" class="btn btn-primary btn-block btn-lg mt-6 text-ui uppercase">{p.firstClassButton}</a>
       </div>
     </div>
   </section>

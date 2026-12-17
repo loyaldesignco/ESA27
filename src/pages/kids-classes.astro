@@ -42,7 +42,7 @@ const ld = {
       <h1 data-a="heroTitle" class="mt-[18px] font-heading text-[min(44px,15cqi)] leading-[.94] font-semibold tracking-[-.02em] uppercase md:text-[min(56px,15cqi)] xl:text-[min(84px,15cqi)]"><Lines text={p.headline} /></h1>
       <p data-a="rise" class="mt-6 max-w-[520px] text-[17px] leading-[1.7] text-base-content/60">{p.intro}</p>
       <div data-a="heroCta" class="mt-8 flex flex-col items-start gap-[18px] md:flex-row md:items-center md:gap-[22px]">
-        {p.primaryButton?.label && <a data-mag="1" href={p.primaryButton.href} class="btn btn-primary btn-lg h-[54px] px-7 text-ui">{p.primaryButton.label}</a>}
+        {p.primaryButton?.label && <a data-mag="1" href={p.primaryButton.href} class="btn btn-primary btn-lg h-[54px] px-7 text-ui uppercase">{p.primaryButton.label}</a>}
         {p.secondaryButton?.label && <a href={p.secondaryButton.href} class="text-ui border-b border-base-content pb-[3px] uppercase hover:text-primary">{p.secondaryButton.label}</a>}
       </div>
     </div>
@@ -75,7 +75,7 @@ const ld = {
                 {g.time && <p class:list={['mt-[18px] font-heading text-[44px] leading-none font-semibold', i === 0 && 'text-primary']}>{g.time}</p>}
                 {g.meta && <p class="mt-2 text-[11px] tracking-[.16em] uppercase text-base-content/60">{g.meta}</p>}
                 <p class="mt-5 grow text-[15px] leading-[1.7] text-base-content/60">{g.description}</p>
-                {g.button?.label && <a href={g.button.href} class:list={['btn btn-block btn-lg mt-[26px] h-[50px] text-ui', i === 0 ? 'btn-primary' : 'btn-secondary hover:border-primary hover:bg-primary']}>{g.button.label}</a>}
+                {g.button?.label && <a href={g.button.href} class:list={['btn btn-block btn-lg mt-[26px] h-[50px] text-ui uppercase', i === 0 ? 'btn-primary' : 'btn-secondary hover:border-primary hover:bg-primary']}>{g.button.label}</a>}
               </div>
             </article>
           ))}

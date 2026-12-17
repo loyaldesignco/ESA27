@@ -16,10 +16,10 @@ const {cta} = Astro.props
       </div>
       <div data-a="rise" class="flex flex-col gap-3">
         {cta.primary?.label && (
-          <a data-mag="1" href={cta.primary.href} class="btn btn-lg h-14 border-base-100 bg-base-100 text-sm text-primary hover:border-base-200 hover:bg-base-200">{cta.primary.label}</a>
+          <a data-mag="1" href={cta.primary.href} class="btn btn-lg h-14 border-base-100 bg-base-100 text-sm font-semibold tracking-[.14em] uppercase text-primary hover:border-base-200 hover:bg-base-200">{cta.primary.label}</a>
         )}
         {cta.secondary?.label && (
-          <a href={cta.secondary.href} class="btn btn-outline btn-lg h-14 border-primary-content/40 text-sm text-primary-content hover:border-primary-content hover:bg-primary-content/10">{cta.secondary.label}</a>
+          <a href={cta.secondary.href} class="btn btn-outline btn-lg h-14 border-primary-content/40 text-sm font-semibold tracking-[.14em] uppercase text-primary-content hover:border-primary-content hover:bg-primary-content/10">{cta.secondary.label}</a>
         )}
       </div>
     </div>

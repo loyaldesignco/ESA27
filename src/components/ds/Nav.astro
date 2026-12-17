@@ -46,7 +46,7 @@ const aboutCurrent = about.some((l) => l.href === path)
         <li><a href={l.href} aria-current={cur(l.href)} class="text-ui uppercase hover:text-primary aria-[current=page]:text-primary">{l.label}</a></li>
       ))}
       <li><a href={tel(s.phoneDial)} class="text-ui whitespace-nowrap hover:text-primary">{s.phone}</a></li>
-      <li><a href="/visit-us" aria-current={cur('/visit-us')} class="btn btn-primary btn-lg text-ui">Free class</a></li>
+      <li><a href="/visit-us" aria-current={cur('/visit-us')} class="btn btn-primary btn-lg text-ui uppercase">Free class</a></li>
     </ul>
 
     <label for="nav-drawer" data-menu-toggle role="button" tabindex="0" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase lg:hidden">

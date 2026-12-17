@@ -18,7 +18,7 @@ const s = props.shared.settings
   <div class="group/drawer drawer drawer-end">
     <input id="nav-drawer" type="checkbox" class="drawer-toggle" tabindex="-1" aria-hidden="true" />
     <div class="drawer-content min-h-screen overflow-x-clip bg-base-100 font-body text-base-content">
-      <a href="#main" class="btn btn-primary btn-sm fixed top-3 left-3 z-[100] -translate-y-24 focus:translate-y-0">Skip to content</a>
+      <a href="#main" class="btn btn-primary btn-sm fixed top-3 left-3 z-[100] text-[11px] tracking-[.14em] uppercase -translate-y-24 focus:translate-y-0">Skip to content</a>
       <Nav settings={s} />
       <main id="main"><slot /></main>
       <Footer settings={s} />
