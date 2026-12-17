@@ -1,93 +1,152 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Lines from '../components/Lines.astro'
-import Footer from '../components/Footer.astro'
-import AdCta from '../components/AdCta.astro'
+/**
+ * Schedule page (design system).
+ * Classes are rendered here from Sanity at build time; /js/ds/schedule.js then works out "now" in
+ * Baldwin's time zone, opens today's tab, strikes out classes that have started, marks the next one
+ * and runs the countdown, every minute.
+ *
+ * Fields: schedulePage.kicker, headline, lead, upNextButton, boardNotes[], weekHeading, weekAside,
+ * weekNote, guideRail, guideHeading, guideCopy, guide[] {label, value}, cta, seo;
+ * classSchedule.monday…saturday[] {time, name, group}.
+ */
+import LayoutDS from '../layouts/LayoutDS.astro'
+import Lines from '../components/ds/Lines.astro'
+import Cta from '../components/ds/Cta.astro'
 import {getShared, getPage} from '../lib/content'
 
 const shared = await getShared()
 const p = await getPage('schedulePage')
-const s = shared.settings
+
+const DAYS = [
+  [1, 'monday', 'Monday'], [2, 'tuesday', 'Tuesday'], [3, 'wednesday', 'Wednesday'],
+  [4, 'thursday', 'Thursday'], [5, 'friday', 'Friday'], [6, 'saturday', 'Saturday'],
+] as const
+const fmt = (h: number) => {
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60)
+  return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`
+}
+const week = DAYS.map(([d, key, label]) => ({
+  d, label,
+  classes: (shared.schedule?.[key] || [])
+    .map((c: any) => {
+      const [h, m] = String(c.time || '0:0').split(':').map(Number)
+      const hours = h + (m || 0) / 60
+      return {h: hours, time: fmt(hours), name: c.name || '', group: c.group || ''}
+    })
+    .sort((a: any, b: any) => a.h - b.h),
+}))
+const micro = 'text-micro uppercase'
 ---
-<Layout shared={shared} seo={p.seo}>
-  <div data-a="hero">
-    <div class="container-large">
-      <div class="ad-hero-grid">
-        <div class="ad-rail"></div>
-        <div class="ad-hero-copy">
-          <div data-a="rise" class="ad-kicker">{p.kicker}</div>
-          <h1 data-a="heroTitle" class="ad-h1"><Lines text={p.headline} /></h1>
-          <p data-a="rise" class="sc-lead">{p.lead}</p>
-        </div>
-        <div class="sc-hero-side">
-          <div data-a="heroCard" class="sc-next">
-            <div class="sc-next-head">
-              <div class="sc-micro-red">Up next</div>
-              <div data-live="today" class="sc-micro">Today</div>
-            </div>
-            <div data-live="name" class="sc-next-name">&nbsp;</div>
-            <div class="hm-next-meta"><span data-live="time" class="hm-time-chip"></span><span data-live="when" class="hm-micro"></span><span data-live="countdown" class="hm-micro-red"></span></div>
-            <a data-mag="1" href="/visit-us" class="kd-btn-full">{p.upNextButton}</a>
+<LayoutDS shared={shared} seo={p.seo}>
+  <!-- Hero -->
+  <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_566px]">
+    <div class="hidden border-r border-base-content/10 lg:block"></div>
+    <div class="px-6 pt-14 pb-8 lg:px-8 lg:pt-[76px] lg:pb-[72px] xl:px-12">
+      <p data-a="rise" class="text-label uppercase text-primary">{p.kicker}</p>
+      <h1 data-a="heroTitle" class="mt-[18px] font-heading text-hero-sm font-semibold uppercase md:text-hero xl:text-hero-lg"><Lines text={p.headline} /></h1>
+      <p data-a="rise" class="mt-5 max-w-[560px] text-[13px] leading-[1.8] tracking-[.06em] uppercase text-base-content/60">{p.lead}</p>
+    </div>
+    <div class="flex items-end px-6 pb-12 lg:px-8 lg:pt-[76px] lg:pb-16 xl:px-12">
+      <div data-a="heroCard" class="card card-border w-full rounded-none border-primary/40">
+        <div class="card-body gap-0 p-7">
+          <div class="flex items-baseline justify-between gap-3">
+            <p class={`${micro} tracking-[.2em] text-primary`}>Up next</p>
+            <p data-live="today" class={`${micro} text-base-content/60`}>Today</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="ad-section">
-    <div class="container-large">
-      <div class="sc-board">
-        <div data-live="tabs" data-a="rise" class="sc-tabs"></div>
-        <div data-live="dayList" class="sc-list"></div>
-        <div class="sc-notes">
-          {(p.boardNotes || []).map((n: string) => <div>{n}</div>)}
-        </div>
-      </div>
-    </div>
-  </div>
-  <div>
-    <div class="ad-cream">
-      <div class="container-large">
-        <div class="ad-pad">
-          <div class="ad-head-row">
-            <h2 data-a="split" class="ad-h2-md"><Lines text={p.weekHeading} /></h2>
-            <p class="ad-aside">{p.weekAside}</p>
+          <p data-live="name" class="mt-3.5 font-heading text-4xl leading-[1.05] font-semibold">&nbsp;</p>
+          <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+            <span data-live="time" class="badge badge-primary h-auto rounded-none px-[11px] py-1.5 text-xs font-semibold empty:hidden"></span>
+            <span data-live="when" class={`${micro} text-base-content/60`}></span>
+            <span data-live="countdown" class={`${micro} text-primary`}></span>
           </div>
-          <div data-live="week" class="sc-week"></div>
-          <p class="sc-week-note">{p.weekNote}</p>
+          <a data-mag="1" href="/visit-us" class="btn btn-primary btn-block btn-lg mt-[26px] text-ui">{p.upNextButton}</a>
         </div>
       </div>
     </div>
-    <div class="ad-section">
-      <div class="container-large">
-        <div class="ad-prog-grid">
-          <div class="ad-rail-label">{p.guideRail}</div>
-          <div class="ad-prog-body">
-            <div class="ad-two-col">
-              <div>
-                <h2 data-a="split" class="sc-guide-h2"><Lines text={p.guideHeading} /></h2>
-                <p class="sc-guide-p">{p.guideCopy}</p>
-              </div>
-              <div class="ad-specs">
-                {(p.guide || []).map((r: any) => (
-                  <div data-a="row" class="sc-guide-row">
-                    <div class="ad-spec-k">{r.label}</div>
-                    <div>{r.value}</div>
-                  </div>
+  </section>
+
+  <!-- Day board: daisyUI radio tabs, one per day (a native radio group: arrow keys switch days). The script opens today's tab. -->
+  <section class="border-t border-base-content/10">
+    <div class="mx-auto max-w-[90rem] px-6 pt-10 pb-16 lg:px-8 lg:pt-14 lg:pb-[88px] xl:px-12">
+      <div role="group" aria-label="Classes by day" data-a="rise" class="tabs flex-wrap gap-2">
+        {week.map((day) => (
+          <>
+            <input type="radio" name="schedule-day" aria-label={day.label} data-tab-day={day.d} checked={day.d === 1}
+                   class="tab h-auto text-base-content checked:text-primary-content basis-[calc(50%-4px)] border border-base-content/20 py-[15px] text-micro tracking-[.1em] uppercase hover:border-base-content checked:border-primary checked:bg-primary md:basis-[calc(33.333%-6px)] lg:flex-1 lg:basis-0 xl:text-label xl:tracking-[.16em]" />
+            <div class="tab-content mt-5 basis-full">
+              <ul class="list border-b border-base-content/10">
+                {day.classes.map((c: any) => (
+                  <li data-cls data-day={day.d} data-h={c.h}
+                      class="group/row list-row grid-flow-row *:row-start-auto grid-cols-[110px_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 rounded-none border-t border-base-content/10 px-3 py-[26px] after:hidden data-[state=next]:bg-accent lg:grid-cols-[140px_minmax(0,1fr)_160px_100px] lg:px-5 xl:grid-cols-[200px_minmax(0,1fr)_220px_120px] xl:gap-x-6">
+                    <span class="font-heading text-xl font-semibold whitespace-nowrap decoration-primary decoration-1 group-data-[state=past]/row:line-through xl:text-[26px]">{c.time}</span>
+                    <span class="font-heading text-xl leading-[1.05] font-semibold uppercase decoration-primary decoration-1 group-data-[state=past]/row:line-through xl:text-[26px]">{c.name}</span>
+                    <span class="text-[11px] font-semibold tracking-[.18em] uppercase text-base-content/60">{c.group}</span>
+                    <span class="hidden text-[11px] font-semibold tracking-[.18em] uppercase text-primary group-data-[state=next]/row:block lg:text-right">Up next</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </div>
-        </div>
+          </>
+        ))}
+      </div>
+      <div class="mt-6 flex flex-col items-start gap-2 text-[11px] tracking-[.16em] uppercase text-base-content/60 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        {(p.boardNotes || []).map((n: string) => <p>{n}</p>)}
       </div>
     </div>
-  </div>
-  <div>
-    <AdCta cta={p.cta} />
-    <Footer settings={s} />
-  </div>
+  </section>
+
+  <!-- Week grid -->
+  <section class="border-t border-base-content/10 bg-base-300">
+    <div class="mx-auto max-w-[90rem] px-6 py-16 xl:px-12 xl:py-24">
+      <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <h2 data-a="split" class="max-w-[640px] font-heading text-title-sm font-semibold uppercase xl:text-title-lg"><Lines text={p.weekHeading} /></h2>
+        <p class="max-w-[360px] text-xs leading-[1.8] tracking-[.08em] uppercase text-base-content/60">{p.weekAside}</p>
+      </div>
+      <div class="mt-[52px] grid grid-cols-1 gap-px border border-base-content/20 bg-base-content/20 md:grid-cols-3 lg:grid-cols-6">
+        {week.map((day) => (
+          <div data-a="day" data-week-day={day.d} class="group/day min-h-80 min-w-0 bg-base-100 px-3 py-5 aria-[current=date]:bg-base-200">
+            <h3 class="border-b-2 border-base-content pb-2.5 font-heading text-[17px] font-semibold uppercase group-aria-[current=date]/day:border-primary">{day.label.slice(0, 3)}</h3>
+            <ul class="mt-3.5 flex flex-col gap-3.5">
+              {day.classes.map((c: any) => (
+                <li data-cls data-day={day.d} data-h={c.h} class="group/cls border-l-[3px] border-transparent pl-2.5 data-[state=next]:border-primary">
+                  <p class="font-heading text-sm font-semibold whitespace-nowrap decoration-primary group-data-[state=past]/cls:line-through">{c.time}</p>
+                  <p class="mt-0.5 text-xs leading-[1.35] [overflow-wrap:anywhere] decoration-primary group-data-[state=past]/cls:line-through">{c.name}</p>
+                  <p class="mt-1 text-micro font-normal tracking-[.14em] uppercase text-base-content/60">{c.group}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-[22px] text-sm text-base-content/60">{p.weekNote}</p>
+    </div>
+  </section>
+
+  <!-- Which class -->
+  <section class="border-t border-base-content/10">
+    <div class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)]">
+      <p class="hidden rotate-180 border-r border-base-content/10 px-6 py-12 text-micro tracking-[.2em] uppercase text-base-content/60 [writing-mode:vertical-rl] lg:block">{p.guideRail}</p>
+      <div class="grid items-start gap-10 px-6 py-16 lg:grid-cols-2 lg:pt-24 lg:pr-12 lg:pb-24 lg:pl-16 xl:gap-16">
+        <div>
+          <h2 data-a="split" class="max-w-[460px] font-heading text-[38px] leading-[.98] font-semibold tracking-[-.02em] uppercase lg:text-5xl lg:leading-[.98]"><Lines text={p.guideHeading} /></h2>
+          <p class="mt-5 max-w-[520px] leading-[1.7] text-base-content/60">{p.guideCopy}</p>
+        </div>
+        <dl class="border-b border-base-content/10">
+          {(p.guide || []).map((r: any) => (
+            <div data-a="row" class="grid gap-x-6 gap-y-1.5 border-t border-base-content/10 py-[19px] text-xs font-semibold tracking-[.14em] uppercase md:grid-cols-[140px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)]">
+              <dt class="text-base-content/60">{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Cta cta={p.cta} />
 
   <Fragment slot="scripts">
-    <script is:inline src="/js/schedule-live.js"></script>
-    <script is:inline src="/js/schedule.js"></script>
+    <script is:inline src="/js/ds/schedule.js"></script>
+    <script is:inline src="/js/ds/anim.js"></script>
   </Fragment>
-</Layout>
+</LayoutDS>

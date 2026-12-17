@@ -22,9 +22,11 @@ interface Props {
   nav?: boolean
   /** class on the wrapper around nav + main */
   pageClass?: string
+  /** the layout writes the whole body itself (LayoutDS) */
+  bare?: boolean
 }
 
-const {shared, seo = {}, gsap = true, jsonLd = [], data = {}, noindex = false, nav = true, pageClass} = Astro.props
+const {shared, seo = {}, gsap = true, jsonLd = [], data = {}, noindex = false, nav = true, pageClass, bare = false} = Astro.props
 const {settings: s, schedule, roster} = shared
 const title = seo.title || s.siteName
 const description = seo.description || ''
@@ -81,13 +83,13 @@ const ld = [withContext(business(s, schedule)), ...jsonLd]
 
     <!-- CMS data for the page scripts -->
     <script is:inline define:vars={{ESA}}>window.__ESA = ESA;</script>
-    <script is:inline src="/js/back-to-top.js"></script>
+    {!bare && <script is:inline src="/js/back-to-top.js"></script>}
     <script is:inline src="/js/roster.js"></script>
     <slot name="head" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body>
-    {nav ? (
+    {bare ? <slot /> : nav ? (
       <div class={pageClass}>
         <slot name="nav" />
         <main id="main"><slot /></main>

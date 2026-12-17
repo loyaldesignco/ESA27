@@ -7,6 +7,8 @@
  * Tailwind utilities for layout and spacing only, colors only through theme tokens.
  */
 @import "tailwindcss";
+/* Classes set by the design-system scripts. */
+@source "../../public/js/ds";
 
 /* No built-in themes: the site has one theme, "esa" below. */
 @plugin "daisyui" {
@@ -54,6 +56,10 @@
  * Belt colors are used only by the competition record and the black belt roster.
  */
 @theme {
+  /* Same breakpoints as the Webflow build: tablet 768, desktop 992, wide 1280. */
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 80rem;
+
   --font-heading: "titillium-web", sans-serif;
   --font-body: "ibm-plex-mono", ui-monospace, monospace;
   --font-quote: "lora", Georgia, serif;
@@ -61,6 +67,40 @@
   --color-belt-blue: #1b4fa0;
   --color-belt-purple: #5b2a86;
   --color-belt-brown: #5b3a29;
+
+  /* Type roles from the Webflow build. Small caps labels are body font, uppercase, letter-spaced. */
+  --text-micro: 10px;
+  --text-micro--letter-spacing: 0.16em;
+  --text-micro--font-weight: 600;
+  --text-label: 11px;
+  --text-label--letter-spacing: 0.2em;
+  --text-label--font-weight: 600;
+  --text-ui: 13px;
+  --text-ui--letter-spacing: 0.12em;
+  --text-ui--font-weight: 600;
+
+  /* Display sizes (Titillium, uppercase, tight). Hero: 44 / 56 / 84. Titles: 40 / 46 / 52 / 58. */
+  --text-hero-sm: 44px;
+  --text-hero-sm--line-height: 0.94;
+  --text-hero-sm--letter-spacing: -0.02em;
+  --text-hero: 56px;
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero-lg: 84px;
+  --text-hero-lg--line-height: 0.94;
+  --text-hero-lg--letter-spacing: -0.02em;
+  --text-title-sm: 40px;
+  --text-title-sm--line-height: 0.98;
+  --text-title-sm--letter-spacing: -0.02em;
+  --text-title: 46px;
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.02em;
+  --text-title-lg: 52px;
+  --text-title-lg--line-height: 0.98;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-xl: 58px;
+  --text-title-xl--line-height: 0.98;
+  --text-title-xl--letter-spacing: -0.02em;
 }
 
 @layer base {
@@ -72,5 +112,18 @@
   }
   blockquote {
     font-family: var(--font-quote);
+  }
+}
+
+/*
+ * Brand customization of daisyUI's button: the site's buttons are uppercase, letter-spaced body font.
+ * Size, color and state still come from daisyUI (btn-primary, btn-outline, btn-lg...).
+ */
+@layer components {
+  .btn {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 600;
   }
 }

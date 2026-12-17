@@ -1,0 +1,27 @@
+---
+/**
+ * Red bottom call to action used on inner pages: two daisyUI buttons.
+ * Fields (per page): cta.heading, cta.copy, cta.primary {label, href}, cta.secondary {label, href}.
+ */
+import Lines from './Lines.astro'
+interface Props { cta: any }
+const {cta} = Astro.props
+---
+{cta && (
+  <section class="bg-primary text-primary-content">
+    <div class="mx-auto grid max-w-[90rem] items-center gap-8 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 lg:px-12 lg:py-[88px]">
+      <div>
+        <h2 data-a="split" class="font-heading text-title-sm font-semibold uppercase lg:text-title xl:text-title-xl"><Lines text={cta.heading} /></h2>
+        {cta.copy && <p class="mt-4 max-w-[560px] text-[13px] leading-[1.8] tracking-[.08em] uppercase">{cta.copy}</p>}
+      </div>
+      <div data-a="rise" class="flex flex-col gap-3">
+        {cta.primary?.label && (
+          <a data-mag="1" href={cta.primary.href} class="btn btn-lg h-14 border-base-100 bg-base-100 text-sm text-primary hover:border-base-200 hover:bg-base-200">{cta.primary.label}</a>
+        )}
+        {cta.secondary?.label && (
+          <a href={cta.secondary.href} class="btn btn-outline btn-lg h-14 border-primary-content/40 text-sm text-primary-content hover:border-primary-content hover:bg-primary-content/10">{cta.secondary.label}</a>
+        )}
+      </div>
+    </div>
+  </section>
+)}

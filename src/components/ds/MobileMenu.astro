@@ -1,0 +1,64 @@
+---
+/**
+ * Full-screen mobile menu: the side panel of a daisyUI drawer, opened by the #nav-drawer checkbox.
+ * The open/close labels act as buttons; /js/ds/menu.js adds Enter/Space, Escape and focus handling.
+ * Labels slide up out of their masks when it opens. Fields: siteSettings.phone, phoneDial, street, city, region, zip.
+ */
+import {tel} from '../../lib/format'
+interface Props { settings: any }
+const {settings: s} = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const items = [
+  ['Adults', '/adult-classes', 'Train'],
+  ['Kids', '/kids-classes', 'Train'],
+  ['Schedule', '/schedule', 'Train'],
+  ['History', '/history', 'About'],
+  ['Instructors', '/instructors', 'About'],
+  ['Black belts', '/black-belts', 'About'],
+  ['Contact', '/visit-us', 'Visit'],
+]
+const n = (i: number) => String(i + 1).padStart(2, '0')
+// Labels rise in one after another once the drawer is open.
+const open = 'group-has-[#nav-drawer:checked]/drawer:translate-y-0'
+---
+<div id="mobile-menu" class="drawer-side z-50" data-lenis-prevent>
+  <label for="nav-drawer" aria-hidden="true" class="drawer-overlay"></label>
+  <div class="flex min-h-full w-full flex-col bg-secondary px-5 pb-6 text-secondary-content">
+    <div class="-mx-5 mb-6 flex h-[72px] items-center justify-between border-b border-secondary-content/15 px-5">
+      <a href="/"><img src="/images/logotype-white.svg" alt={s.siteName} class="h-8 w-auto" /></a>
+      <label for="nav-drawer" data-menu-toggle role="button" tabindex="0" aria-label="Close menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase">
+        Close
+        <span aria-hidden="true" class="relative block size-11 bg-primary">
+          <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 rotate-45 bg-primary-content"></span>
+          <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 -rotate-45 bg-primary-content"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="text-micro flex justify-between border-b border-secondary-content/15 pb-3.5 uppercase text-secondary-content/55">
+      <span>Menu</span><span>Baldwin, NY · Since 2003</span>
+    </div>
+    <nav aria-label="Mobile">
+      {items.map(([label, href, group], i) => (
+        <a href={href} aria-current={href === path ? 'page' : undefined}
+           class="grid grid-cols-[36px_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-secondary-content/10 py-3.5 hover:text-error aria-[current=page]:text-error">
+          <span class="text-micro text-error">{n(i)}</span>
+          <span class="block overflow-hidden">
+            <span class={`block translate-y-[110%] font-heading text-[34px] leading-none font-semibold uppercase transition-transform duration-800 ease-[cubic-bezier(.16,1,.3,1)] md:text-[40px] ${open}`}
+                  style={`transition-delay:${(0.18 + i * 0.05).toFixed(2)}s`}>{label}</span>
+          </span>
+          <span class="text-micro uppercase text-secondary-content/50">{group}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="mt-auto flex flex-col gap-3 pt-7">
+      <a href="/visit-us" class="btn btn-primary btn-lg justify-between text-ui"><span>Book a free class</span><span aria-hidden="true">→</span></a>
+      <a href={tel(s.phoneDial)} class="btn btn-outline btn-lg justify-between border-secondary-content/25 text-ui text-secondary-content hover:bg-secondary-content/10"><span>Call {s.phone}</span><span aria-hidden="true">→</span></a>
+      <div class="mt-2.5 flex justify-between text-[11px] leading-relaxed tracking-[.08em] uppercase text-secondary-content/55">
+        <span>{s.street}<br />{s.city}, {s.region} {s.zip}</span>
+        <span class="text-right">Entrance and<br />parking in rear</span>
+      </div>
+    </div>
+  </div>
+</div>

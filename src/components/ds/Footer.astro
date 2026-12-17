@@ -1,0 +1,45 @@
+---
+/**
+ * Site footer: daisyUI footer with footer-title columns.
+ * Fields: siteSettings.footerTitle, footerNote, siteName, street, city, region, zip, phone, phoneDial, email,
+ * instagram, facebook, youtube.
+ */
+import {tel} from '../../lib/format'
+interface Props { settings: any }
+const {settings: s} = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const cols = [
+  {label: 'Train', links: [['/adult-classes', 'Adult classes'], ['/kids-classes', 'Kids classes'], ['/schedule', 'Class schedule']]},
+  {label: 'Academy', links: [['/history', 'History'], ['/instructors', 'Instructors'], ['/black-belts', 'Black belts'], ['/visit-us', 'Visit us'], ['/waiver', 'Sign the waiver']]},
+  {label: 'Follow', links: [[s.instagram, 'Instagram'], [s.facebook, 'Facebook'], [s.youtube, 'YouTube']].filter(([h]) => h)},
+]
+const ext = (h: string) => /^https?:/.test(h)
+---
+<footer class="bg-secondary text-secondary-content">
+  <div class="mx-auto max-w-[90rem]">
+    <div class="footer grid-cols-2 gap-10 px-6 pt-16 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-8 lg:px-8 xl:gap-12 xl:px-[76px] xl:pt-[104px]">
+      <div class="col-span-2 lg:col-span-1">
+        <p class="font-heading text-3xl leading-tight font-semibold">{s.footerTitle}</p>
+        <address class="mt-4 max-w-[280px] text-xs leading-[1.8] tracking-[.08em] uppercase not-italic text-secondary-content/60">
+          {s.street}<br />{s.city}, {s.region} {s.zip}<br />
+          <a href={tel(s.phoneDial)} class="link link-hover text-secondary-content">{s.phone}</a><br />
+          <a href={`mailto:${s.email}`} class="link link-hover text-error">{s.email}</a>
+        </address>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.label} class="gap-2">
+          <h2 class="footer-title text-micro mb-2 font-body tracking-[.2em] text-secondary-content/50 opacity-100">{c.label}</h2>
+          {c.links.map(([href, label]) => (
+            <a href={href} aria-current={href === path ? 'page' : undefined}
+               target={ext(href) ? '_blank' : undefined} rel={ext(href) ? 'noopener' : undefined}
+               class="link link-hover text-[13px] aria-[current=page]:text-error">{label}</a>
+          ))}
+        </nav>
+      ))}
+    </div>
+    <div class="flex flex-col items-start gap-6 px-6 py-12 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:px-8 lg:pt-[72px] lg:pb-16 xl:px-[76px]">
+      <img src="/images/logotype-white.svg" loading="lazy" alt="Emerson Souza Jiu-Jitsu" class="h-auto w-full max-w-full opacity-90 lg:w-[820px] lg:max-w-[62%]" />
+      <p class="max-w-xs text-[11px] tracking-[.14em] uppercase text-secondary-content/50 lg:text-right">{s.footerNote}</p>
+    </div>
+  </div>
+</footer>

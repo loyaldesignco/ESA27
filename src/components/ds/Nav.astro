@@ -1,0 +1,60 @@
+---
+/**
+ * Site nav: daisyUI navbar, a CSS-only dropdown for About, and the label that opens the mobile drawer
+ * (the drawer itself is in LayoutDS). Fields: siteSettings.siteName, phone, phoneDial.
+ */
+import {tel} from '../../lib/format'
+interface Props { settings: any }
+const {settings: s} = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const cur = (href: string) => (href === path ? 'page' : undefined)
+const about = [
+  {href: '/history', label: 'History'},
+  {href: '/instructors', label: 'Instructors'},
+  {href: '/black-belts', label: 'Black belts'},
+]
+const links = [
+  {href: '/adult-classes', label: 'Adults'},
+  {href: '/kids-classes', label: 'Kids'},
+  {href: '/schedule', label: 'Schedule'},
+]
+const aboutCurrent = about.some((l) => l.href === path)
+---
+<header data-a="nav" class="relative z-30 border-b border-base-content/10 bg-base-100">
+  <nav aria-label="Main" class="navbar mx-auto h-[72px] max-w-[90rem] px-5 lg:h-[88px] lg:px-14 xl:px-24">
+    <div class="flex-1">
+      <a href="/" aria-current={cur('/')} class="inline-block">
+        <img src="/images/logo-black.svg" alt={s.siteName} class="h-8 w-auto" />
+      </a>
+    </div>
+
+    <ul class="hidden items-center gap-6 lg:flex xl:gap-10">
+      <li class="dropdown dropdown-hover dropdown-bottom">
+        <div tabindex="0" role="button" aria-haspopup="true" class:list={['text-ui flex cursor-pointer items-center gap-2 uppercase hover:text-primary', aboutCurrent && 'text-primary']}>
+          About
+          <span aria-hidden="true" class="size-[7px] -translate-y-0.5 rotate-45 border-r-[1.5px] border-b-[1.5px] border-current"></span>
+        </div>
+        <ul class="menu dropdown-content z-40 -ml-5 w-56 border border-t-2 border-base-content/10 border-t-primary bg-base-100 p-0 py-1.5">
+          {about.map((l) => (
+            <li>
+              <a href={l.href} aria-current={cur(l.href)} class="text-ui rounded-none px-5 py-3 uppercase hover:bg-base-200 hover:text-primary aria-[current=page]:text-primary">{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </li>
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={cur(l.href)} class="text-ui uppercase hover:text-primary aria-[current=page]:text-primary">{l.label}</a></li>
+      ))}
+      <li><a href={tel(s.phoneDial)} class="text-ui whitespace-nowrap hover:text-primary">{s.phone}</a></li>
+      <li><a href="/visit-us" aria-current={cur('/visit-us')} class="btn btn-primary btn-lg text-ui">Free class</a></li>
+    </ul>
+
+    <label for="nav-drawer" data-menu-toggle role="button" tabindex="0" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase lg:hidden">
+      Menu
+      <span aria-hidden="true" class="relative block size-11 bg-primary">
+        <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-[5px] bg-primary-content"></span>
+        <span class="absolute inset-x-[13px] top-1/2 h-0.5 translate-y-[3px] bg-primary-content"></span>
+      </span>
+    </label>
+  </nav>
+</header>
