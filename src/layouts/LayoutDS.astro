@@ -1,0 +1,18 @@
+---
+/**
+ * Design-system layout: Tailwind 4 + daisyUI 5 with the "esa" theme (src/styles/ds.css).
+ * Pages switch to this layout one at a time; it never loads the Webflow CSS.
+ */
+import '../styles/ds.css'
+import Shell from './Shell.astro'
+
+const props = Astro.props
+---
+<Shell {...props} pageClass="bg-base-100 text-base-content min-h-screen">
+  <!-- NavDS goes here once the shared chrome is rebuilt -->
+  <slot name="nav" slot="nav" />
+  <slot />
+  <slot name="head" slot="head" />
+  <slot name="after-page" slot="after-page" />
+  <slot name="scripts" slot="scripts" />
+</Shell>

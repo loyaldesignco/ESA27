@@ -1,0 +1,76 @@
+/*
+ * ESA design system: Tailwind 4 + daisyUI 5.
+ * Pages move onto this one at a time (they use LayoutDS.astro). Until every page has moved,
+ * the Webflow CSS stays in place for the rest (Layout.astro), and the two never load together.
+ *
+ * Rules: daisyUI components first (btn, card, navbar, collapse, badge, tabs, input...),
+ * Tailwind utilities for layout and spacing only, colors only through theme tokens.
+ */
+@import "tailwindcss";
+
+/* No built-in themes: the site has one theme, "esa" below. */
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Made in the daisyUI theme generator (Dec 2026) from the Webflow site's variables. */
+@plugin "daisyui/theme" {
+  name: "esa";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #fcfbfa;
+  --color-base-200: #f5f4ef;
+  --color-base-300: #eae4d7;
+  --color-base-content: #000000;
+  --color-primary: #a0302e;
+  --color-primary-content: #fcfbfa;
+  --color-secondary: #000000;
+  --color-secondary-content: #fcfbfa;
+  --color-accent: #eae4d7;
+  --color-accent-content: #000000;
+  --color-neutral: #231f20;
+  --color-neutral-content: #fcfbfa;
+  --color-info: #1b4fa0;
+  --color-info-content: #ffffff;
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: #d9413e;
+  --color-error-content: #ffffff;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/*
+ * Tokens daisyUI has no slot for. Fonts come from the Adobe Fonts kit loaded in the layout.
+ * Belt colors are used only by the competition record and the black belt roster.
+ */
+@theme {
+  --font-heading: "titillium-web", sans-serif;
+  --font-body: "ibm-plex-mono", ui-monospace, monospace;
+  --font-quote: "lora", Georgia, serif;
+
+  --color-belt-blue: #1b4fa0;
+  --color-belt-purple: #5b2a86;
+  --color-belt-brown: #5b3a29;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+  blockquote {
+    font-family: var(--font-quote);
+  }
+}
