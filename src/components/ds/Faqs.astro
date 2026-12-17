@@ -1,0 +1,19 @@
+---
+/**
+ * FAQ accordion: daisyUI collapse on native <details name="faq">, so one answer is open at a time with
+ * no script, and each question is a real disclosure button for keyboards and screen readers.
+ * The first answer starts open. Fields: faqs[] {question, answer}.
+ */
+interface Props { faqs?: any[]; name?: string }
+const {faqs = [], name = 'faq'} = Astro.props
+---
+<div class="border-b border-base-content/10">
+  {faqs.map((f, i) => (
+    <details data-a="row" name={name} open={i === 0} class="group collapse collapse-plus rounded-none border-t border-base-content/10">
+      <summary class="collapse-title py-6 ps-0 pe-10 text-[13px] font-semibold tracking-[.1em] uppercase transition-colors after:end-1 after:top-1/2 after:-translate-y-1/2 group-open:text-primary">{f.question}</summary>
+      <div class="collapse-content ps-0">
+        <p class="max-w-[640px] text-[15px] leading-[1.7] text-base-content/60">{f.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
