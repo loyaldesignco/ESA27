@@ -8,7 +8,7 @@ function live(){
  for(var off=0;off<8&&!next;off++){var dow=(today+off)%7;for(var i=0;i<S[dow].length;i++){var c=S[dow][i];if(off===0&&c[0]<=cur)continue;next={h:c[0],name:c[1],group:c[2],off:off,dow:dow};break;}}
  var mins=next?Math.round((next.off*24+next.h-cur)*60):0;
  var cd=!next?'':mins<60?'in '+mins+'m':mins<1440?'in '+Math.floor(mins/60)+'h '+(mins%60)+'m':'in '+Math.round(mins/1440)+'d';
- var vals={today:DAYS[today]+' \u00b7 '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'}),name:next?next.name:'Open mat',time:next?fmt(next.h):'',when:next?(next.off===0?'Today':next.off===1?'Tomorrow':DAYS[next.dow]):'',countdown:cd};
+ var vals={today:DAYS[today]+' \u00b7 '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'}),name:next?next.name:'See the schedule',time:next?fmt(next.h):'',when:next?(next.off===0?'Today':next.off===1?'Tomorrow':DAYS[next.dow]):'',countdown:cd};
  Object.keys(vals).forEach(function(k){document.querySelectorAll('[data-live="'+k+'"]').forEach(function(el){el.textContent=vals[k];});});
  var key=next?next.dow+':'+next.h:'';
  var tabs=document.querySelector('[data-live="tabs"]');

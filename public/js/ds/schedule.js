@@ -37,7 +37,7 @@
     var mins = next ? Math.round((next.off * 24 + next.h - now.h) * 60) : 0;
     var vals = {
       today: DAYS[now.dow] + ' \u00b7 ' + now.date,
-      name: next ? next.name : 'Open mat',
+      name: next ? next.name : 'See the schedule',
       group: next ? next.group : 'All levels',
       time: next ? fmt(next.h) : '',
       when: next ? (next.off === 0 ? 'Today' : next.off === 1 ? 'Tomorrow' : DAYS[next.dow]) : '',
