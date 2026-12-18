@@ -23,7 +23,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 - **`main` is the daisyUI build.** `tailwind-daisyui` was fast-forwarded into it on Dec 17, 2026 (at `83f5f53`). Every page is rebuilt on daisyUI and the Webflow layer is deleted. Do new work on `main` or a feature branch.
 - **Preview:** `esa27-git-tailwind-daisyui-loyaldesigncos-projects.vercel.app`. It sits behind Vercel SSO, so you have to be signed in.
 - **Rollback point:** before the merge, `main` was the Webflow-CSS build at `ceed7aa`.
-- **Work happens in Claude Code in Brian's local clone** (`C:\Users\brian_loyal\Documents\Github\ESA27`), which is checked out on `tailwind-daisyui`. Edit, build and commit there directly; no more `.patch` files from chat sessions.
+- **Work happens in Claude Code in Brian's local clone** (`C:\Users\brian_loyal\Documents\Github\ESA27`), on `main`. Edit, build and commit there directly; no more `.patch` files from chat sessions.
 
 ### Checks already passed on the branch
 
@@ -40,11 +40,8 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 
 ## Decisions waiting on Brian
 
-1. **Opening hours.** There are two sources and they disagree.
-   - Site settings `hours` says: Mon/Wed/Fri 11:00 AM–9:00 PM, Tue/Thu 6:00 AM–8:00 PM, Sat 10:00 AM–1:00 PM, closed Sunday.
-   - The JSON-LD `openingHoursSpecification` is computed from the class times instead (`src/lib/schema.ts`, `openingHours()`: first class start to last class start plus one hour). That gives Saturday 11:15–12:15, for example.
-   - Brian has to pick which one Google should see.
-2. **Shorter meta descriptions.** All 8 pages have drafts in Sanity at 141–153 characters; the published ones run up to 271. Publish them with the Sanity MCP `publish_documents` once Brian approves. The drafts are `drafts.homePage`, `adultPage`, `kidsPage`, `schedulePage`, `visitPage`, `instructorsPage`, `blackBeltsPage` and `historyPage`.
+1. ~~Opening hours.~~ Settled on Dec 17, 2026. The schedule on the old souzabjj.com site is out of date; the class schedule in Sanity is the current one. Google's hours (JSON-LD `openingHours()` in `src/lib/schema.ts`) stay computed from class times. Site settings `hours` was rewritten to match: Mon/Wed/Fri 11:15 AM–8:00 PM, Tue/Thu 6:00 AM–8:00 PM, Sat 11:15 AM–12:15 PM, closed Sunday. **If classes change, update `hours` by hand too.**
+2. ~~Shorter meta descriptions.~~ All 8 published on Dec 17, 2026 (141–153 characters).
 3. ~~Merge `tailwind-daisyui` into `main`.~~ Done on Dec 17, 2026.
 4. ~~Run the daisyUI Blueprint audit.~~ Done on Dec 17, 2026. See `BLUEPRINT-AUDIT.md`: there were no code changes; every finding was a false positive or a known exception.
 
@@ -55,6 +52,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
   - Gallery photo 2: blue or purple belt?
   - The 1914 Kasato Maru photo.
   - Coach bios, and a photo for Karinna Rocha.
+  - **Little Champs times** (ages 2–4, a new class, 2 days a week). Karina is sending the schedule. The site shows 4:20 PM Mon/Wed until then. If it changes, update `classSchedule`, the Kids page (`ageGroups`, `points`, `cta`) and Home.
 - **Black belt photo:** Betsy Lantner has none.
 - **Waiver wording** needs an attorney review. It still says "open mats". "Open mat" was taken off the rest of the site on Dec 17, 2026.
 
