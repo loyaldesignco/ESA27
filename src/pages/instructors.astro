@@ -50,9 +50,9 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
       <h1 data-a="heroTitle" class="mt-[18px] font-heading text-hero-sm font-semibold uppercase md:text-hero xl:text-hero-lg"><Lines text={p.headline} /></h1>
       <p data-a="rise" class="mt-6 text-xs font-semibold tracking-[.2em] uppercase text-base-content/60">{p.sub}</p>
     </div>
-    <div class="flex items-end px-6 pb-12 lg:px-8 lg:pt-10 lg:pb-0 xl:px-12">
-      <div data-a="heroFigWrap" class="relative h-[420px] grow overflow-hidden lg:h-[440px] xl:h-[540px]">
-        <Img image={p.heroImage} data-a="heroFig" class="absolute inset-0 size-full object-cover" sizes="(max-width: 991px) 100vw, 50vw" loading="eager" />
+    <div class="flex items-end px-6 lg:px-8 lg:pt-10 xl:px-12">
+      <div data-a="heroFigWrap" class="relative h-[340px] grow overflow-hidden sm:h-[460px] md:h-[520px] lg:h-[440px] xl:h-[540px]">
+        <Img image={p.heroImage} data-a="heroFig" class="absolute inset-0 size-full object-contain object-bottom" sizes="(max-width: 991px) 100vw, 50vw" loading="eager" />
       </div>
     </div>
   </section>
