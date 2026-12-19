@@ -15,8 +15,16 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',
-  // The Studio moved to Sanity's hosting; keep the old address working.
-  redirects: {'/studio': 'https://souzabjj.sanity.studio'},
+  redirects: {
+    // The Studio moved to Sanity's hosting; keep the old address working.
+    '/studio': 'https://souzabjj.sanity.studio',
+    // Pages of the previous souzabjj.com (Webflow) whose address changed.
+    '/blackbelts': '/black-belts',
+    '/long-island-brazilian-jiu-jitsu': '/adult-classes',
+    '/kids-jiu-jitsu-self-defense': '/kids-classes',
+    '/old-home-2': '/',
+    '/style-sheet': '/',
+  },
   build: {format: 'file'},
   vite: {plugins: [tailwindcss()]},
   integrations: [
