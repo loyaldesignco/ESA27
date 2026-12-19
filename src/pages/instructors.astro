@@ -131,8 +131,10 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
 
   <!-- Competition record -->
   <section data-a="beltSection" class="relative overflow-hidden bg-secondary text-secondary-content">
-    <div data-a="beltPin" class="mx-auto flex max-w-[90rem] flex-col justify-center py-16 lg:min-h-screen lg:pt-14 lg:pb-10">
-      <div class="flex flex-col items-start gap-6 px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-12">
+    <!-- Full width: ScrollTrigger drops auto margins on a pinned element, so the 90rem container is set on the rows inside.
+         The track's side padding lines its first and last panel up with that container. -->
+    <div data-a="beltPin" class="flex w-full flex-col justify-center py-16 lg:min-h-screen lg:pt-14 lg:pb-10">
+      <div class="mx-auto flex w-full max-w-[90rem] flex-col items-start gap-6 px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-12">
         <div>
           <p class="text-label uppercase text-error">{p.recordKicker}</p>
           <h2 data-a="split" class="mt-3.5 font-heading text-[36px] leading-[.98] font-semibold tracking-[-.02em] uppercase lg:text-title"><Lines text={p.recordHeading} onDark /></h2>
@@ -143,7 +145,7 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
         </p>
       </div>
       <div class="mt-8 overflow-hidden">
-        <ol data-a="beltTrack" class="flex flex-col gap-4 px-6 lg:w-max lg:flex-row lg:gap-6 lg:px-12">
+        <ol data-a="beltTrack" class="flex flex-col gap-4 px-6 lg:w-max lg:flex-row lg:gap-6 lg:px-[max(3rem,calc((100%-90rem)/2+3rem))]">
           {belts.map((b: any, i: number) => (
             <li data-a="beltPanel" class="grid border border-secondary-content/15 md:grid-cols-[180px_minmax(0,1fr)] lg:min-h-[460px] lg:w-[620px] lg:grid-cols-[200px_minmax(0,1fr)] xl:w-[760px] xl:grid-cols-[260px_minmax(0,1fr)]">
               <div data-a="beltSwatch" class:list={['relative flex min-h-40 flex-col justify-between py-5 md:py-7', swatch[b.belt] || 'bg-neutral']}>
@@ -174,7 +176,7 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
           ))}
         </ol>
       </div>
-      <div aria-hidden="true" class="mt-7 hidden grid-cols-4 gap-1.5 px-8 lg:grid xl:px-12">
+      <div aria-hidden="true" class="mx-auto mt-7 hidden w-full max-w-[90rem] grid-cols-4 gap-1.5 px-12 lg:grid">
         {belts.map((b: any) => (
           <div>
             <div class="h-1.5 overflow-hidden bg-secondary-content/15"><div data-a="beltProg" class:list={['h-full origin-left', bar[b.belt] || 'bg-error']}></div></div>
