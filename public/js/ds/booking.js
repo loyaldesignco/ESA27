@@ -1,9 +1,8 @@
 /*
  * Free class booking form ([data-booking]) on design-system pages.
- * Sends to Loyal Design's forms service (email to the academy + private copy in Sanity) through
- * window.ESAForms (/js/forms.js), and posts the Google Form as a backup copy. If the forms service is
- * not set up for this site, the Google Form alone counts as sent. Field ids and class names come from
- * Sanity (Site settings → Booking form) via window.__ESA.form.
+ * Posts to the academy's Google Form, which emails them. Google doesn't let the page read its answer, so a
+ * booking it rejects still looks sent: the class names must match the form's choices exactly. Field ids and
+ * class names come from Sanity (Site settings → Booking form) via window.__ESA.form.
  */
 (function () {
   var CFG = (window.__ESA && window.__ESA.form) || {};
@@ -11,7 +10,6 @@
   if (!wrap) return;
   var form = wrap.querySelector('form'), done = wrap.querySelector('[data-done]'), fail = wrap.querySelector('[data-fail]');
   if (!form) return;
-  if (window.ESAForms) window.ESAForms.warm(form);
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -31,16 +29,15 @@
     if (btn) btn.disabled = true;
     if (fail) fail.hidden = true;
 
-    var rows = [['form', 'Free class request'], ['name', name], ['email', email], ['phone', phone], ['Class', label]];
     var toGoogle = function () { return CFG.actionUrl ? fetch(CFG.actionUrl, {method: 'POST', mode: 'no-cors', body: fd}) : Promise.reject(new Error('no google form')); };
-    var send = window.ESAForms ? window.ESAForms.send(form, rows) : Promise.resolve('off');
-    // Always keep the Google Form copy; only its success decides the outcome when the service is off.
-    send.then(function (r) { var g = toGoogle(); return r === 'sent' ? (g.catch(function () {}), r) : g; })
+    // Spam trap: bots fill the hidden field. Show them the normal reply and send nothing.
+    var bot = !!(form.querySelector('input[name=_gotcha]') || {}).value;
+    (bot ? Promise.resolve() : toGoogle())
       .then(function () {
         form.hidden = true;
         if (done) { done.hidden = false; done.focus && done.setAttribute('tabindex', '-1'); done.focus && done.focus(); }
         // Count the booking (js/analytics.js, live domain only). A tracking error must not look like a failed booking.
-        try { if (window.ESALead) window.ESALead(); } catch (err) {}
+        try { if (!bot && window.ESALead) window.ESALead(); } catch (err) {}
       })
       .catch(function () {
         if (fail) fail.hidden = false;

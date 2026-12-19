@@ -105,7 +105,7 @@ jiu-jitsu
 
 ## 8. The booking form (Google Forms)
 
-The *Book a free class* form on /visit-us submits straight into the existing Google Form — same form and field IDs the Webflow site used, so responses keep landing in the same Google Sheet. The IDs live in **Site settings → Booking form**.
+The *Book a free class* form on /visit-us submits straight into the existing Google Form — same form and field IDs the Webflow site used, so responses keep landing in the same Google Sheet. This is the only place bookings go, so the academy must keep **Responses → ⋮ → Get email notifications for new responses** on, signed in with its own Google account. The IDs live in **Site settings → Booking form**.
 
 If you ever change the Google Form, to find the new IDs:
 
@@ -114,7 +114,7 @@ If you ever change the Google Form, to find the new IDs:
 3. The link contains pieces like `entry.701788627=NAME` — the `entry.701788627` part is the field ID. Paste each into Site settings.
 4. **Form response URL** = the form's URL with `/viewform…` replaced by `/formResponse`.
 5. If the form collects email addresses automatically, keep **Email field** as `emailAddress`.
-6. Each **Class option** has the label shown on the site and the **exact** choice text from the Google Form.
+6. Each **Class option** has the label shown on the site and the **exact** choice text from the Google Form, commas included. If they differ, Google drops the booking and the visitor still sees the thank-you message.
 
 ## 9. Custom domain
 

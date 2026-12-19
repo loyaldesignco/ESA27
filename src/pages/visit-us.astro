@@ -6,7 +6,7 @@
  * faqHeading, faqs[] {question, answer}, seo; siteSettings.googleForm (options[] {label, googleValue},
  * actionUrl, emailField, nameField, phoneField, classField, successMessage, errorMessage), phone,
  * phoneDial, email, hours[] {label, value}, directionsUrl, mapQuery, siteName, street, city, region, towns[].
- * The booking form is sent by /js/forms.js (Loyal Design forms service) and /js/ds/booking.js.
+ * The booking form goes to the academy's Google Form (/js/ds/booking.js).
  */
 import LayoutDS from '../layouts/LayoutDS.astro'
 import Lines from '../components/ds/Lines.astro'
@@ -136,7 +136,6 @@ const fieldLabel = 'mt-3.5 mb-2 block text-xs font-semibold tracking-[.1em] uppe
   </section>
 
   <Fragment slot="scripts">
-    <script is:inline src="/js/forms.js"></script>
     <script is:inline src="/js/ds/booking.js"></script>
     <script is:inline src="/js/ds/anim.js"></script>
   </Fragment>
