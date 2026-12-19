@@ -18,5 +18,5 @@ export default defineCliConfig({
   // The Studio is hosted by Sanity at https://souzabjj.sanity.studio (`npx sanity deploy`),
   // not on the website, so site rebuilds never touch an open Studio tab.
   studioHost: 'souzabjj',
-  deployment: {autoUpdates: true},
+  deployment: {appId: 'kfphvrsn8jyiqjq3iyplz2nq', autoUpdates: true},
 })

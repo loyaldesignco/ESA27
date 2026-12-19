@@ -28,6 +28,7 @@ export const siteSettings = defineType({
     str('directionsUrl', 'Google Maps directions link', {group: 'contact'}),
     str('mapQuery', 'Map embed search', {group: 'contact', description: 'What the embedded map searches for, e.g. 2420 Grand Ave, Baldwin, NY 11510'}),
     list('hours', 'Opening hours', 'spec', {group: 'contact'}),
+    list('languages', 'Languages classes are taught in', 'string', {group: 'contact', description: 'One per line, e.g. English. Tells Google and AI search which languages the academy teaches in.'}),
     list('towns', 'Nearby towns', 'town', {group: 'towns'}),
 
     defineField({

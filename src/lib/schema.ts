@@ -44,6 +44,7 @@ export function business(s: any, schedule: any, siteUrl = '') {
     address: address(s),
     areaServed: [...(s.towns || []).map((t: any) => t.name), 'Nassau County'],
     openingHoursSpecification: openingHours(schedule),
+    knowsLanguage: s.languages?.length ? s.languages : undefined,
     sameAs: [s.instagram, s.facebook, s.youtube].filter(Boolean),
   }
 }
