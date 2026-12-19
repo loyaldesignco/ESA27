@@ -125,7 +125,7 @@ public/js/
   ds/anim.js               page motion via data-a hooks (see below)
   ds/schedule.js           live schedule in America/New_York, refreshed every 60s
   ds/menu.js, top.js, smooth.js (Lenis), booking.js, waiver.js, timeline.js (History three.js),
-  ds/instructors.js        gallery carousel, lightbox dialog, pinned belt record, count-up
+  ds/instructors.js        gallery carousel, lightbox dialog, coach bio dialogs (fallback only), pinned belt record, count-up
   ds/black-belts.js        recalculates degrees, stripes and order in the browser
 schemas/                   Sanity content model; sanity.config.ts = Studio
 seed/content.mjs           original content; fallback when no project ID is set

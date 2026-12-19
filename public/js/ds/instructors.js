@@ -6,6 +6,8 @@
  *  - Competition record (desktop, motion allowed): the belt panels scroll sideways while the section is
  *    pinned; progress bars fill and stripes draw in. A waiting panel's swatch is darkened by an overlay
  *    under its text, so the white text only gains contrast.
+ *  - Coach bios: the buttons open their <dialog> with the browser's own command="show-modal"; browsers
+ *    without it get the same from here.
  *  - Count-up on the "first place finishes" number.
  * Hooks: galStage, galSlide, galIdx, galCap, galPrev, galNext, lb, lbImg, lbIdx, lbCap, lbPrev, lbNext,
  *   beltSection, beltPin, beltTrack, beltPanel, beltDim, beltStripe, beltProg, countUp.
@@ -61,6 +63,14 @@
       });
       lb.addEventListener('close', function () { go(li); });
     }
+  }
+
+  // Coach bios
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    document.querySelectorAll('button[command="show-modal"]').forEach(function (b) {
+      var d = document.getElementById(b.getAttribute('commandfor'));
+      if (d && d.showModal) b.addEventListener('click', function () { d.showModal(); });
+    });
   }
 
   if (!gsap || !ST || RM) return;

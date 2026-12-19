@@ -6,6 +6,7 @@
  * belts[] {belt: blue|purple|brown|black, name, stripes, wins[] {label, value}}, staffRail, staffHeading,
  * coaches[] {kicker, name, photo, blackBeltPhoto, blackBeltName, bio}, staffLink, quote, quoteCite,
  * quoteImage, cta, seo. Coach ranks come from the black belt roster (shared.roster).
+ * Coach cards show the first lines of the bio; "Read full bio" opens a daisyUI modal with the photo and all of it.
  */
 import LayoutDS from '../layouts/LayoutDS.astro'
 import Lines from '../components/ds/Lines.astro'
@@ -194,20 +195,48 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
       <div class="px-6 py-16 lg:py-24 lg:pr-12 lg:pl-16">
         <h2 data-a="split" class="font-heading text-[38px] leading-[.98] font-semibold tracking-[-.02em] uppercase lg:text-title-lg"><Lines text={p.staffHeading} /></h2>
         <ul class="mt-[52px] grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {(p.coaches || []).map((c: any) => (
+          {(p.coaches || []).map((c: any, i: number) => (
             <li data-a="card" class="card card-border border-base-content/10">
               <figure class="relative h-80 bg-base-200 xl:h-[400px]">
                 {(c.photo || c.blackBeltPhoto) && <Img image={c.photo || c.blackBeltPhoto} width={800} class="absolute inset-0 size-full object-cover object-[50%_25%]" />}
               </figure>
               <div class="card-body gap-0 px-7 pt-8 pb-9">
-                <p class={`${micro} tracking-[.2em] text-primary`}>{c.kicker}</p>
+                <p class={`${micro} grow-0 tracking-[.2em] text-primary`}>{c.kicker}</p>
                 <h3 class="card-title mt-2.5 block font-heading text-[26px] leading-[1.05] font-semibold uppercase xl:text-[32px]">{c.name}</h3>
-                {c.blackBeltName && <p data-roster={c.blackBeltName} class="mt-1.5 text-[11px] font-semibold tracking-[.18em] uppercase text-base-content/60">{ranks[c.blackBeltName] || 'Black belt'}</p>}
-                {c.bio && <p class="mt-[18px] leading-[1.7] text-base-content/60">{c.bio}</p>}
+                {c.blackBeltName && <p data-roster={c.blackBeltName} class="mt-1.5 grow-0 text-[11px] font-semibold tracking-[.18em] uppercase text-base-content/60">{ranks[c.blackBeltName] || 'Black belt'}</p>}
+                {c.bio && <p class="mt-[18px] line-clamp-3 grow-0 leading-[1.7] text-base-content/60">{c.bio}</p>}
+                {c.bio && (
+                  <div class="card-actions mt-auto pt-6">
+                    <button type="button" command="show-modal" commandfor={`bio-${i}`} aria-label={`Read full bio: ${c.name}`} class="btn btn-outline btn-primary h-11 px-5 text-[11px] font-semibold tracking-[.18em] uppercase">Read full bio</button>
+                  </div>
+                )}
               </div>
             </li>
           ))}
         </ul>
+        {(p.coaches || []).map((c: any, i: number) => c.bio && (
+          <dialog id={`bio-${i}`} aria-labelledby={`bio-name-${i}`} class="modal">
+            <div data-lenis-prevent class="modal-box max-h-[90dvh] max-w-[56rem] p-0">
+              <div class="sticky top-0 z-10 flex items-center justify-between border-b border-base-content/10 bg-base-100 px-5 py-3 md:px-8">
+                <p class={`${micro} tracking-[.2em] text-primary`}>{c.kicker}</p>
+                <form method="dialog"><button class="btn btn-outline h-11 px-4 text-[11px] font-semibold tracking-[.18em] uppercase">Close ✕</button></form>
+              </div>
+              <div class:list={['grid', (c.photo || c.blackBeltPhoto) && 'md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]']}>
+                {(c.photo || c.blackBeltPhoto) && (
+                  <figure class="relative h-80 bg-base-200 md:h-auto md:min-h-[460px]">
+                    <Img image={c.photo || c.blackBeltPhoto} width={800} sizes="(max-width: 767px) 100vw, 360px" class="absolute inset-0 size-full object-cover object-[50%_25%]" />
+                  </figure>
+                )}
+                <div class="px-5 py-8 md:px-8 md:py-10">
+                  <h3 id={`bio-name-${i}`} class="font-heading text-[32px] leading-[1.05] font-semibold uppercase md:text-title-sm">{c.name}</h3>
+                  {c.blackBeltName && <p data-roster={c.blackBeltName} class="mt-2 text-[11px] font-semibold tracking-[.18em] uppercase text-base-content/60">{ranks[c.blackBeltName] || 'Black belt'}</p>}
+                  <p class="mt-6 leading-[1.7] whitespace-pre-line text-base-content/70">{c.bio}</p>
+                </div>
+              </div>
+            </div>
+            <form method="dialog" class="modal-backdrop"><button tabindex="-1" aria-hidden="true">Close</button></form>
+          </dialog>
+        ))}
         {p.staffLink?.label && <a href={p.staffLink.href} class="text-ui mt-11 inline-block border-b border-base-content pb-[3px] uppercase hover:text-primary">{p.staffLink.label}</a>}
       </div>
     </div>
