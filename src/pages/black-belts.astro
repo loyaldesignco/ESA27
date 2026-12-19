@@ -14,18 +14,10 @@ import RailLabel from '../components/ds/RailLabel.astro'
 import Lineage from '../components/ds/Lineage.astro'
 import {getShared, getPage} from '../lib/content'
 import {rankedRoster, focus} from '../lib/format'
-import {address} from '../lib/schema'
 
 const shared = await getShared()
 const p = await getPage('blackBeltsPage')
-const s = shared.settings
 const roster = rankedRoster(shared.roster)
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `Black belts promoted at ${s.siteName}`,
-  about: {'@type': 'SportsActivityLocation', name: s.siteName, address: address(s)},
-}
 const chips = [
   {label: 'White', sw: 'border border-base-content/20 bg-base-200'},
   {label: 'Blue', sw: 'bg-belt-blue'},
@@ -35,7 +27,7 @@ const chips = [
 ]
 const filters = [{id: 'bb-all', label: 'All'}, {id: 'bb-deg', label: 'Degreed'}, {id: 'bb-none', label: 'No degree'}]
 ---
-<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld]}>
+<LayoutDS shared={shared} seo={p.seo} pageLd={{'@type': 'CollectionPage'}}>
   <!-- Hero -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_566px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>

@@ -17,22 +17,21 @@ import Faqs from '../components/ds/Faqs.astro'
 import PointsBand from '../components/ds/PointsBand.astro'
 import RailLabel from '../components/ds/RailLabel.astro'
 import {getShared, getPage} from '../lib/content'
-import {address, faqPage} from '../lib/schema'
+import {academyRef, ageAudience, faqPage} from '../lib/schema'
 
 const shared = await getShared()
 const p = await getPage('kidsPage')
 const s = shared.settings
 const ages: any[] = p.ageGroups || []
 const ld = {
-  '@context': 'https://schema.org',
   '@type': 'Course',
   name: 'Kids Jiu-Jitsu and Self-Defense, Baldwin NY',
   description: p.seo?.description,
-  provider: {'@type': 'SportsActivityLocation', name: s.siteName, address: address(s), telephone: `+${s.phoneDial}`},
-  audience: {'@type': 'PeopleAudience', suggestedMinAge: 2},
+  provider: academyRef(s),
+  hasPart: ages.map((a) => ({'@type': 'Course', name: a.name, description: a.description, audience: ageAudience(a.ages), provider: academyRef(s)})),
 }
 ---
-<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld, faqPage(p.faqs)]}>
+<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld]} pageLd={faqPage(p.faqs)}>
   <!-- Hero -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_420px] xl:grid-cols-[200px_minmax(0,1fr)_640px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>

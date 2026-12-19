@@ -14,23 +14,15 @@ import Lineage from '../components/ds/Lineage.astro'
 import {getShared, getPage} from '../lib/content'
 import {nn} from '../lib/format'
 import {src, alt} from '../lib/image'
-import {address} from '../lib/schema'
 
 const shared = await getShared()
 const p = await getPage('historyPage')
-const s = shared.settings
 const events = p.events || []
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: p.seo?.title,
-  about: {'@type': 'Thing', name: 'Brazilian jiu-jitsu'},
-  publisher: {'@type': 'SportsActivityLocation', name: s.siteName, address: address(s)},
-}
+const pageLd = {'@type': 'AboutPage', about: {'@type': 'Thing', name: 'Brazilian jiu-jitsu'}}
 const micro = 'text-[10px] font-semibold tracking-[.2em] uppercase'
 const year = 'h-[52px] font-heading text-[44px] leading-[1.1] font-semibold tracking-[-.04em] whitespace-nowrap md:h-16 md:text-[56px] lg:h-32 lg:text-[84px] xl:text-[112px]'
 ---
-<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld]}>
+<LayoutDS shared={shared} seo={p.seo} pageLd={pageLd}>
   <!-- Hero -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_566px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>

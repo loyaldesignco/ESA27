@@ -58,6 +58,14 @@ export const siteSettings = defineType({
 
     str('siteUrl', 'Live site URL', {group: 'seo', description: 'e.g. https://souzabjj.com'}),
     img('shareImage', 'Default social share image', {group: 'seo'}),
+    str('googleProfileUrl', 'Google Business Profile link', {group: 'seo', description: 'Google Maps → the academy → Share → Copy link. Connects the website to the Google listing.'}),
+    str('foundedYear', 'Year founded', {
+      group: 'seo',
+      description: 'e.g. 2003. For Google and AI search.',
+      validation: (r: any) => r.regex(/^(19|20)\d{2}$/, {name: 'four-digit year'}),
+    }),
+    str('firstClassOffer', 'Free class offer', {group: 'seo', description: 'e.g. Free first class. Tells Google and AI search about the offer at $0. Leave empty if it ends.'}),
+    defineField({name: 'location', title: 'Map coordinates', type: 'geopoint', group: 'seo', description: 'Latitude and longitude of the academy. Only changes if you move.'}),
     str('gaId', 'Google Analytics ID', {
       group: 'seo',
       description: 'Starts with G-. Counts visits on the live domain only. Leave empty to turn it off.',

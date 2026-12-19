@@ -53,6 +53,10 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 - **Store:** ask the academy about `store.souzabjj.com`. It fails to load over HTTPS and had unrelated products in 2024; if unused, delete its DNS record.
 - **Privacy policy:** the site has none.
 
+### Form submissions are private, keep them that way
+
+The dataset is public, but Sanity never serves IDs with a dot in them without a login, and the forms service saves every submission as `submissions.<id>`. Checked on Dec 19, 2026: without a login, queries, export and direct links return none. Never copy, import or recreate a submission under an ID without a dot, and keep the Studio's "Duplicate" action off for them (`sanity.config.ts`).
+
 ### Older open items, not code
 
 - **Sanity webhook filter.** It should be `_type != "formSubmission"` (see SETUP.md step 6). It has never been confirmed as set.
@@ -112,7 +116,8 @@ src/
                            + sitemap.xml.ts, robots.txt.ts, llms.txt.ts
   lib/content.ts           the only data fetching (getShared, getPage)
   lib/format.ts            nn, br, keepHyphens, weekFromSchedule, rankedRoster, rosterForScript, scheduleForScript
-  lib/schema.ts            JSON-LD: business (SportsActivityLocation + LocalBusiness), openingHours, faqPage
+  lib/schema.ts            JSON-LD: one linked @graph per page (business #academy, website, webPage + page extras).
+                           Pages add nodes with jsonLd and change their own page node with pageLd
   styles/ds.css            the only stylesheet (theme + tokens + daisyUI include list)
 public/js/
   forms.js, roster.js      shared (forms service; black belt roster with automatic degree rollover)

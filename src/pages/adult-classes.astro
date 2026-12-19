@@ -19,17 +19,16 @@ import RailLabel from '../components/ds/RailLabel.astro'
 import PointsBand from '../components/ds/PointsBand.astro'
 import {getShared, getPage} from '../lib/content'
 import {keepHyphens} from '../lib/format'
-import {address} from '../lib/schema'
+import {academyRef} from '../lib/schema'
 
 const shared = await getShared()
 const p = await getPage('adultPage')
 const s = shared.settings
 const ld = {
-  '@context': 'https://schema.org',
   '@type': 'Course',
   name: 'Adult Brazilian Jiu-Jitsu Classes',
   description: p.seo?.description,
-  provider: {'@type': 'SportsActivityLocation', name: s.siteName, address: address(s), telephone: `+${s.phoneDial}`},
+  provider: academyRef(s),
 }
 ---
 <LayoutDS shared={shared} seo={p.seo} jsonLd={[ld]}>

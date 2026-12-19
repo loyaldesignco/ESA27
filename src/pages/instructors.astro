@@ -14,7 +14,8 @@ import Cta from '../components/ds/Cta.astro'
 import RailLabel from '../components/ds/RailLabel.astro'
 import {getShared, getPage} from '../lib/content'
 import {nn, rankedRoster} from '../lib/format'
-import {address} from '../lib/schema'
+import {academyRef, professorRef} from '../lib/schema'
+import {src} from '../lib/image'
 
 const shared = await getShared()
 const p = await getPage('instructorsPage')
@@ -23,21 +24,24 @@ const ranks = Object.fromEntries(rankedRoster(shared.roster).map((r) => [r.name,
 const gallery = p.gallery || []
 const belts = p.belts || []
 const isWin = (w: any) => /^champion$/i.test(w.value)
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Emerson Souza',
+const professor = professorRef(s, shared.roster)
+const ld = professor && {
+  ...professor,
   alternateName: 'Eminho',
   jobTitle: 'Professor, Brazilian jiu-jitsu black belt',
-  worksFor: {'@type': 'SportsActivityLocation', name: s.siteName, address: address(s)},
+  description: p.bio,
+  image: src(p.heroImage, 1000) || undefined,
+  knowsAbout: 'Brazilian jiu-jitsu',
+  worksFor: academyRef(s),
   award: belts.filter((b: any) => b.belt === 'black').flatMap((b: any) => (b.wins || []).filter(isWin).map((w: any) => `${w.label}, First Place`)),
 }
+const coachesLd = (p.coaches || []).map((c: any) => ({'@type': 'Person', name: c.name, jobTitle: c.kicker, description: c.bio || undefined, worksFor: academyRef(s)}))
 // Literal class names so Tailwind generates them.
 const swatch: Record<string, string> = {blue: 'bg-belt-blue', purple: 'bg-belt-purple', brown: 'bg-belt-brown', black: 'bg-neutral'}
 const bar: Record<string, string> = {blue: 'bg-belt-blue', purple: 'bg-belt-purple', brown: 'bg-belt-brown', black: 'bg-error'}
 const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
 ---
-<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld]} data={{galleryCaps: gallery.map((g: any) => g.caption || '')}}>
+<LayoutDS shared={shared} seo={p.seo} jsonLd={[ld, ...coachesLd]} pageLd={{'@type': 'ProfilePage', mainEntity: professor && {'@id': professor['@id']}}} data={{galleryCaps: gallery.map((g: any) => g.caption || '')}}>
   <!-- Hero -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_566px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>

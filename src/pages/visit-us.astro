@@ -36,7 +36,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(s.mapQuery ||
 const field = 'input h-[52px] w-full border-base-content/20 bg-base-100 text-[15px] focus:border-primary focus:outline-none'
 const fieldLabel = 'mt-3.5 mb-2 block text-xs font-semibold tracking-[.1em] uppercase text-base-content/60'
 ---
-<LayoutDS shared={shared} seo={p.seo} jsonLd={[faqPage(p.faqs)]} data={{form}}>
+<LayoutDS shared={shared} seo={p.seo} pageLd={faqPage(p.faqs)} data={{form}}>
   <!-- Hero, steps and the booking form -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_380px] xl:grid-cols-[200px_minmax(0,1fr)_520px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>

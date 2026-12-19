@@ -5,21 +5,23 @@
  */
 import {rosterForScript, scheduleForScript} from '../lib/format'
 import {src} from '../lib/image'
-import {business, withContext} from '../lib/schema'
+import {business, graph, webPage, website} from '../lib/schema'
 
 interface Props {
   shared: {settings: any; schedule: any; roster: any[]}
   seo?: {title?: string; description?: string; image?: any}
   /** gsap + ScrollTrigger (every page except the styleguide) */
   gsap?: boolean
-  /** extra JSON-LD objects for this page */
+  /** extra JSON-LD nodes for this page (no @context) */
   jsonLd?: any[]
+  /** merged into this page's own WebPage node, e.g. faqPage(faqs) */
+  pageLd?: Record<string, unknown>
   /** data merged into window.__ESA for page scripts */
   data?: Record<string, unknown>
   noindex?: boolean
 }
 
-const {shared, seo = {}, gsap = true, jsonLd = [], data = {}, noindex = false} = Astro.props
+const {shared, seo = {}, gsap = true, jsonLd = [], pageLd, data = {}, noindex = false} = Astro.props
 const {settings: s, schedule, roster} = shared
 const title = seo.title || s.siteName
 const description = seo.description || ''
@@ -55,7 +57,7 @@ const ESA = {
   ...(analytics && {analytics}),
   ...data,
 }
-const ld = [withContext(business(s, schedule, siteUrl)), ...jsonLd]
+const ld = graph([business(s, schedule, siteUrl, roster), website(s), webPage(s, {url: canonical, title, description}, pageLd), ...jsonLd])
 ---
 <!doctype html>
 <html lang="en">
@@ -87,7 +89,7 @@ const ld = [withContext(business(s, schedule, siteUrl)), ...jsonLd]
     <script is:inline src="/js/roster.js"></script>
     {analytics && <script is:inline defer src="/js/analytics.js"></script>}
     <slot name="head" />
-    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    <script type="application/ld+json" set:html={ld} />
   </head>
   <body>
     <slot />
