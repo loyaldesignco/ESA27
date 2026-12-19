@@ -57,7 +57,7 @@ const ESA = {
   ...(analytics && {analytics}),
   ...data,
 }
-const ld = graph([business(s, schedule, siteUrl, roster, Astro.url.pathname === '/'), website(s), webPage(s, {url: canonical, title, description}, pageLd), ...jsonLd])
+const ld = graph([business(s, schedule, siteUrl, roster), website(s), webPage(s, {url: canonical, title, description}, pageLd), ...jsonLd])
 ---
 <!doctype html>
 <html lang="en">

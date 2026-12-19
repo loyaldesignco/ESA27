@@ -45,8 +45,8 @@ export function openingHours(schedule: any) {
   })
 }
 
-/** showRating: only where the Google rating badge is on the page (Home). Same Sanity numbers as the badge. */
-export function business(s: any, schedule: any, siteUrl = '', roster: any[] = [], showRating = false) {
+/** No aggregateRating on purpose: Google's rules forbid marking up ratings taken from other sites, including Google Maps. */
+export function business(s: any, schedule: any, siteUrl = '', roster: any[] = []) {
   return {
     '@type': ['SportsActivityLocation', 'LocalBusiness'],
     '@id': id(s, 'academy'),
@@ -63,10 +63,6 @@ export function business(s: any, schedule: any, siteUrl = '', roster: any[] = []
     founder: professorRef(s, roster),
     makesOffer: s.firstClassOffer
       ? {'@type': 'Offer', name: s.firstClassOffer, price: '0', priceCurrency: 'USD', url: `${baseUrl(s)}/visit-us`}
-      : undefined,
-    // Google's review guidelines say not to mark up ratings from other sites; added at the client's request.
-    aggregateRating: showRating && s.googleRating && s.googleReviewCount
-      ? {'@type': 'AggregateRating', ratingValue: s.googleRating, bestRating: 5, reviewCount: s.googleReviewCount}
       : undefined,
     areaServed: [...(s.towns || []).map((t: any) => t.name), 'Nassau County'],
     openingHoursSpecification: openingHours(schedule),
