@@ -10,7 +10,7 @@ const projectId = env.PUBLIC_SANITY_PROJECT_ID
 const dataset = env.PUBLIC_SANITY_DATASET || 'production'
 
 export default defineConfig({
-  site: env.PUBLIC_SITE_URL || 'https://souzabjj.com',
+  site: env.PUBLIC_SITE_URL || 'https://www.souzabjj.com',
   // Static site: Vercel rebuilds it whenever content is published in Sanity (see SETUP.md).
   output: 'static',
   adapter: vercel(),

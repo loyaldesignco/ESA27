@@ -69,7 +69,7 @@ export const siteSettings = {
   facebook: 'https://www.facebook.com/esabjj/',
   youtube: 'https://www.youtube.com/user/relaxinmind',
   marquee: ['Gi', 'No-gi', 'Kids', 'Open mat', 'Baldwin, NY', 'Since 2003'],
-  siteUrl: 'https://souzabjj.com',
+  siteUrl: 'https://www.souzabjj.com',
 }
 
 /* ------------------------------------------------------------------ */

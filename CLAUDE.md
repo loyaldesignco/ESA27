@@ -13,7 +13,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 | CMS | Sanity, project `32uvoe9x`, dataset `production`. The Studio is hosted at **souzabjj.sanity.studio**, and `/studio` redirects there. Studio v7 with the Media Browser plugin (`sanity-plugin-media`) and auto-updates on; a new major version needs `npx sanity deploy`. Keep `sanity`, `@sanity/vision` and `@sanity/astro` on versions that accept each other, or `npm ci` (and so Vercel) fails. Needs Node 22.21+ |
 | Hosting | Vercel project `esa27` (`prj_s3y966ekR4hua2F7lWbP1UBXzaVj`), team `team_fqIQSncoiwvLnAKZOAfXnqqX` |
 | Repo | `loyaldesignco/ESA27`. Production builds from `main` |
-| Live site | esa27.vercel.app, later **souzabjj.com** (Settings → `siteUrl`) |
+| Live site | **www.souzabjj.com** since Dec 19, 2026 (Settings → `siteUrl`); `souzabjj.com` redirects to it. Also on esa27.vercel.app |
 | Motion | GSAP 3.13 + ScrollTrigger, Lenis 1.1 and three.js 0.149, all from CDNs |
 | Fonts | Adobe Fonts kit `poh0yjf` (`titillium-web`, `ibm-plex-mono`, `lora`) |
 | Forms | Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with the academy's Google Form as a backup copy |
@@ -45,11 +45,11 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 3. ~~Merge `tailwind-daisyui` into `main`.~~ Done on Dec 17, 2026.
 4. ~~Run the daisyUI Blueprint audit.~~ Done on Dec 17, 2026. See `BLUEPRINT-AUDIT.md`: there were no code changes; every finding was a false positive or a known exception.
 
-### Before souzabjj.com moves to Vercel
+### Launch on souzabjj.com (Dec 19, 2026)
 
 - **Old addresses:** redirects for the previous Webflow pages are in `astro.config.mjs`.
 - **Analytics:** the GA4 and Meta Pixel IDs are in Site settings → SEO defaults. `public/js/analytics.js` only runs on the live domain and never on noindex pages. A successful booking also sends `generate_lead` (GA4) and `Lead` (Meta), with no form details (`window.ESALead`, called from `ds/booking.js`). Vercel Speed Insights (`@vercel/speed-insights`, in `Shell.astro`) measures load times, also not on noindex pages; it has to be enabled in the Vercel project.
-- **Domain:** add `souzabjj.com` (main) and `www` (redirect) in Vercel, then change the DNS at GoDaddy. Then send a real test booking and check GA Realtime.
+- **Domain:** `www` is the main domain and `souzabjj.com` redirects to it. **Don't swap them:** the old Webflow site sent a permanent redirect the same way, browsers keep it, and the reverse gives returning visitors a redirect loop. Still to do: a real test booking and a check of GA Realtime. Keep the Webflow site running, since emersonsouzabjj.com redirects through it.
 - **Store:** ask the academy about `store.souzabjj.com`. It fails to load over HTTPS and had unrelated products in 2024; if unused, delete its DNS record.
 - **Privacy policy:** the site has none.
 

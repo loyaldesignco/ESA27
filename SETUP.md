@@ -35,7 +35,7 @@ The repo is `loyaldesignco/ESA27`. If the code isn't in it yet, the easiest way 
 3. On the project page, copy the **Project ID** (8 characters, e.g. `a1b2c3d4`).
 4. Still in sanity.io/manage → your project → **API → CORS origins → Add CORS origin**. Add each of these with **"Allow credentials" checked**:
    - your Vercel URL, e.g. `https://esa27.vercel.app`
-   - your real domain later, e.g. `https://souzabjj.com`
+   - your real domain, with and without www: `https://www.souzabjj.com` and `https://souzabjj.com`
    - `http://localhost:4321` (only needed if you run the site on your own computer)
 
 ## 4. Connect Vercel to Sanity
@@ -46,7 +46,7 @@ The repo is `loyaldesignco/ESA27`. If the code isn't in it yet, the easiest way 
    |---|---|
    | `PUBLIC_SANITY_PROJECT_ID` | the Project ID from step 3 |
    | `PUBLIC_SANITY_DATASET` | `production` |
-   | `PUBLIC_SITE_URL` | `https://souzabjj.com` (or the vercel.app URL for now) |
+   | `PUBLIC_SITE_URL` | `https://www.souzabjj.com` |
 
 2. **Deployments** tab → ⋯ on the latest one → **Redeploy**.
 
@@ -118,7 +118,7 @@ If you ever change the Google Form, to find the new IDs:
 
 ## 9. Custom domain
 
-Vercel → project → **Settings → Domains** → add `souzabjj.com` and follow the DNS instructions. Then update `PUBLIC_SITE_URL`, **Site settings → Live site URL**, and add the domain to Sanity CORS (step 3.4).
+Vercel → project → **Settings → Domains** → `www.souzabjj.com` is the main domain (Production) and `souzabjj.com` redirects to it. Don't swap them: the old site redirected the same way and browsers remember it, so returning visitors would get a redirect loop. **Site settings → Live site URL** must match the main domain, and both are in Sanity CORS (step 3.4).
 
 ## 10. Google Analytics and Meta Pixel
 
