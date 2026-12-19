@@ -3,7 +3,7 @@
  * /waiver — liability waiver (design system). Submits to the Loyal Design forms service with the
  * academy's Google Form as a backup copy (ids in Sanity → Pages → Waiver). Not indexed by search
  * engines and not linked from the sitemap or llms.txt.
- * Fields: waiverPage.kicker, headline, intro, waiverHeading, waiverText, submitLabel, successMessage,
+ * Fields: waiverPage.kicker, headline, intro, waiverHeading, waiverText, photoConsentNote, submitLabel, successMessage,
  * errorMessage, googleForm {...}, seo. Logic: /js/forms.js + /js/ds/waiver.js.
  */
 import LayoutDS from '../layouts/LayoutDS.astro'
@@ -18,6 +18,8 @@ const s = shared.settings
 const gf = p.googleForm || {}
 const paras = String(p.waiverText || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
 const AGREE = 'I have read and agree to the release and waiver of liability above'
+// Must match the choices in the Google Form exactly, or Google rejects the copy.
+const PHOTO = ['Yes, I consent', 'No, please do not include me / my child']
 const field = 'input h-[52px] w-full border-base-content/20 bg-base-100 text-[15px] focus:border-primary focus:outline-none'
 const area = 'textarea w-full border-base-content/20 bg-base-100 text-[15px] focus:border-primary focus:outline-none'
 const label = 'mb-2 block text-xs font-semibold tracking-[.1em] uppercase text-base-content/60'
@@ -86,6 +88,13 @@ const radio = 'radio radio-primary radio-xs rounded-none border-base-content/25 
               <div tabindex="0" role="region" aria-label={p.waiverHeading} class="max-h-[420px] overflow-y-auto border border-base-content/20 bg-base-100 px-7 py-6 text-[15px] leading-[1.7] focus-visible:outline-2 focus-visible:outline-primary [&>p+p]:mt-4">
                 {paras.map((t) => <p>{t}</p>)}
               </div>
+              <fieldset class="mt-[22px] p-0" aria-describedby={p.photoConsentNote ? 'wv-photo-note' : undefined}>
+                <legend class={label}>Photo and video consent</legend>
+                {p.photoConsentNote && <p id="wv-photo-note" class="mb-3 text-sm leading-[1.6] text-base-content/70">{p.photoConsentNote}</p>}
+                <div class="grid gap-2.5 md:grid-cols-2">
+                  {PHOTO.map((v) => <label class={opt}><input type="radio" name="photo" value={v} class={radio} required /><span class="text-sm font-semibold">{v}</span></label>)}
+                </div>
+              </fieldset>
               <label class={`${opt} mt-[22px] items-start`}>
                 <input type="checkbox" name="agree" value={AGREE} required class="checkbox checkbox-primary checkbox-sm mt-0.5 rounded-none border-base-content/25 focus-visible:outline-none" />
                 <span class="text-sm leading-normal font-semibold">{AGREE}</span>

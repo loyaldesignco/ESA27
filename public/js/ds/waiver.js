@@ -51,6 +51,7 @@
       rows.push(
         ['Emergency contact', v('emergencyName')], ['Emergency contact phone', v('emergencyPhone')],
         ['Medical conditions', v('medical')],
+        ['Photo and video consent', v('photo')],
         ['Agreement', form.elements.agree.value],
         ['Signature (typed name)', v('signature')], ['Date signed', us(v('signedDate'))],
         ['Waiver wording signed', String((window.__ESA && window.__ESA.waiverText) || '').slice(0, 4900)]
@@ -63,7 +64,7 @@
       put(CFG.minor, minor ? 'Yes' : 'No');
       if (minor) { put(CFG.guardianName, v('guardianName')); put(CFG.guardianRelation, v('guardianRelation')); put(CFG.guardianPhone, v('guardianPhone')); }
       put(CFG.emergencyName, v('emergencyName')); put(CFG.emergencyPhone, v('emergencyPhone')); put(CFG.medical, v('medical'));
-      put(CFG.photo, 'Yes, I consent'); // consent is now part of the signed waiver text
+      put(CFG.photo, v('photo'));
       put(CFG.agree, form.elements.agree.value);
       put(CFG.signature, v('signature')); ymd(v('signedDate'), CFG.signedDate, fd);
       // Google Form sections: 0 participant, 1 guardian (minors only), 2 emergency/medical, 3 waiver
