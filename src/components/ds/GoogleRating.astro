@@ -1,0 +1,33 @@
+---
+/**
+ * Google rating badge. Rating and review count come from Sanity (Site settings → Contact), so they are
+ * real text and the last star fills to match, e.g. 90% for 4.9. Hidden until both are set.
+ * The logo and star colors are Google's own, so they are fixed rather than theme tokens.
+ */
+interface Props { rating?: number; count?: number; class?: string }
+const {rating, count, class: cls} = Astro.props
+const score = Number(rating || 0).toFixed(1)
+const STAR = 'M378.209 143.605C378.944 142.125 381.056 142.125 381.791 143.605L387.797 155.693C388.088 156.279 388.648 156.686 389.295 156.781L402.648 158.758C404.283 159 404.935 161.008 403.755 162.165L394.114 171.612C393.647 172.07 393.433 172.728 393.542 173.374L395.788 186.683C396.063 188.313 394.355 189.554 392.89 188.789L380.926 182.54C380.346 182.237 379.654 182.237 379.074 182.54L367.11 188.789C365.645 189.554 363.937 188.313 364.212 186.683L366.458 173.374C366.567 172.728 366.353 172.07 365.886 171.612L356.245 162.165C355.065 161.008 355.717 159 357.352 158.758L370.705 156.781C371.352 156.686 371.912 156.279 372.203 155.693L378.209 143.605Z'
+const stars = [0, 1, 2, 3, 4].map((i) => ({x: i * 56, fill: Math.max(0, Math.min(1, Number(score) - i))}))
+---
+{rating && count && (
+  <svg role="img" aria-label={`Google rating ${score} out of 5 from ${count} reviews`} viewBox="40 52 640 222" width="210" height="73" fill="none" class={cls}>
+    <defs>
+      <clipPath id="gr-card"><path d="M40 68C40 59.1634 47.1634 52 56 52H664C672.837 52 680 59.1634 680 68V258C680 266.837 672.837 274 664 274H56C47.1634 274 40 266.837 40 258V68Z"></path></clipPath>
+      <clipPath id="gr-stars">{stars.map((s) => <rect x={354 + s.x} y="138" width={49 * s.fill} height="54"></rect>)}</clipPath>
+    </defs>
+    <g clip-path="url(#gr-card)">
+      <rect x="40" y="52" width="640" height="222" class="fill-base-100"></rect>
+      <rect x="40" y="52" width="640" height="8" fill="#34A853"></rect>
+      <path d="M205.5 168.302C205.5 164.24 205.135 160.333 204.458 156.583H150.5V178.771H181.333C179.979 185.906 175.917 191.948 169.823 196.01V210.438H188.417C199.25 200.438 205.5 185.75 205.5 168.302Z" fill="#4285F4"></path>
+      <path d="M150.5 224.292C165.969 224.292 178.938 219.187 188.417 210.437L169.823 196.01C164.719 199.448 158.208 201.531 150.5 201.531C135.604 201.531 122.948 191.479 118.417 177.938H99.3542V192.729C108.781 211.427 128.104 224.292 150.5 224.292Z" fill="#34A853"></path>
+      <path d="M118.417 177.885C117.271 174.448 116.594 170.802 116.594 167C116.594 163.198 117.271 159.552 118.417 156.115V141.323H99.3541C95.4478 149.031 93.2083 157.729 93.2083 167C93.2083 176.271 95.4478 184.969 99.3541 192.677L114.198 181.115L118.417 177.885Z" fill="#FBBC05"></path>
+      <path d="M150.5 132.521C158.938 132.521 166.438 135.438 172.427 141.063L188.833 124.656C178.886 115.385 165.969 109.708 150.5 109.708C128.104 109.708 108.781 122.573 99.3542 141.323L118.417 156.115C122.948 142.573 135.604 132.521 150.5 132.521Z" fill="#EA4335"></path>
+      <text x="238" y="122" font-size="34" class="fill-base-content/70 font-heading font-semibold">Google Rating</text>
+      <text x="238" y="189" font-size="56" fill="#FEA500" class="font-heading font-bold">{score}</text>
+      {stars.map((s) => <path d={STAR} transform={`translate(${s.x} 0)`} class="fill-base-content/15"></path>)}
+      <g clip-path="url(#gr-stars)">{stars.map((s) => <path d={STAR} transform={`translate(${s.x} 0)`} fill="#FEA500"></path>)}</g>
+      <text x="238" y="238" font-size="32" class="fill-base-content/70 font-heading">{count} Google reviews</text>
+    </g>
+  </svg>
+)}

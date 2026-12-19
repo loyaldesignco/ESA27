@@ -28,6 +28,22 @@ export const siteSettings = defineType({
     str('directionsUrl', 'Google Maps directions link', {group: 'contact'}),
     str('mapQuery', 'Map embed search', {group: 'contact', description: 'What the embedded map searches for, e.g. 2420 Grand Ave, Baldwin, NY 11510'}),
     list('hours', 'Opening hours', 'spec', {group: 'contact'}),
+    defineField({
+      name: 'googleRating',
+      title: 'Google rating',
+      type: 'number',
+      group: 'contact',
+      description: 'As shown on Google, e.g. 4.9. For the badge on Home.',
+      validation: (r) => r.min(1).max(5).precision(1),
+    }),
+    defineField({
+      name: 'googleReviewCount',
+      title: 'Number of Google reviews',
+      type: 'number',
+      group: 'contact',
+      description: 'e.g. 44. Update it together with the rating.',
+      validation: (r) => r.integer().min(1),
+    }),
     list('languages', 'Languages classes are taught in', 'string', {group: 'contact', description: 'One per line, e.g. English. Tells Google and AI search which languages the academy teaches in.'}),
     list('towns', 'Nearby towns', 'town', {group: 'towns'}),
 
