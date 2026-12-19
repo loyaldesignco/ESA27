@@ -16,7 +16,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 | Live site | **www.souzabjj.com** since Dec 19, 2026 (Settings → `siteUrl`); `souzabjj.com` redirects to it. Also on esa27.vercel.app |
 | Motion | GSAP 3.13 + ScrollTrigger, Lenis 1.1 and three.js 0.149, all from CDNs |
 | Fonts | Adobe Fonts kit `poh0yjf` (`titillium-web`, `ibm-plex-mono`, `lora`) |
-| Forms | Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with the academy's Google Form as a backup copy |
+| Forms | Waiver: Loyal Design forms service. Free class bookings: WebForms (webforms.to, spam filter), falling back to that service. Both in `window.ESAForms` (`/js/forms.js`), with the academy's Google Form as a backup copy. **Never send the waiver to WebForms**: it holds medical details and minors' information |
 
 ## Where things stand
 

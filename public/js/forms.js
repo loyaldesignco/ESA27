@@ -4,6 +4,7 @@
 (function () {
   var C = (window.__ESA && window.__ESA.forms) || {};
   var rc = null;
+  var opened = Date.now(); // WebForms treats a form finished within about two seconds as a bot
   function loadRecaptcha() {
     if (!C.recaptchaKey) return Promise.resolve();
     return rc || (rc = new Promise(function (resolve, reject) {
@@ -43,6 +44,24 @@
         if (res.status === 400 || res.status === 403 || res.status === 503) return 'off';
         return res.json().catch(function () { return {}; }).then(function (b) { throw new Error(b.reason || b.error || 'HTTP ' + res.status); });
       }, function (e) { throw e; });
+    },
+    /**
+     * Free class bookings: WebForms (webforms.to) first, send() above if it can't take the booking.
+     * Resolves 'held' when WebForms kept it back as spam: the visitor sees the normal reply, but it isn't a lead.
+     */
+    book: function (form, rows, subject) {
+      var self = this;
+      if (!C.booking) return self.send(form, rows);
+      var fd = new FormData(), hp = form.querySelector('input[name=_gotcha]');
+      rows.forEach(function (r) { var v = r[1] == null ? '' : String(r[1]).trim(); if (v) fd.append(r[0], v); if (v && r[0] === 'email') fd.append('_replyto', v); });
+      fd.append('_gotcha', hp ? hp.value : '');
+      fd.append('_start_time', String(opened));
+      fd.append('_page', location.href);
+      fd.append('_subject', subject);
+      return fetch(C.booking, {method: 'POST', body: fd, headers: {Accept: 'application/json'}}).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function () { return {}; }).then(function (b) { return b.quarantined ? 'held' : 'sent'; });
+      }).catch(function () { return self.send(form, rows); });
     },
   };
 })();

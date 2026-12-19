@@ -52,6 +52,9 @@ const ESA = {
   forms: {
     endpoint: import.meta.env.PUBLIC_FORMS_ENDPOINT ?? 'https://www.loyal.design/api/forms',
     site: 'esa',
+    // Free class bookings go to WebForms (spam filter), with the service above as the backup. The key is public by design.
+    // Set to an empty string to send bookings to the service again. The waiver never goes there: it holds medical details.
+    booking: import.meta.env.PUBLIC_BOOKING_ENDPOINT ?? 'https://send.webforms.to/wft_cr5m8v353gbb6ndiajvt',
     // reCAPTCHA v3 site key (public); its domain list must include this site's domains
     recaptchaKey: import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '6LfBZxouAAAAAD0_hBnghwU2YtQe4kdTR_2k8m8Z',
   },
