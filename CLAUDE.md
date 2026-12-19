@@ -16,7 +16,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 | Live site | **www.souzabjj.com** since Dec 19, 2026 (Settings → `siteUrl`); `souzabjj.com` redirects to it. Also on esa27.vercel.app |
 | Motion | GSAP 3.13 + ScrollTrigger, Lenis 1.1 and three.js 0.149, all from CDNs |
 | Fonts | Adobe Fonts kit `poh0yjf` (`titillium-web`, `ibm-plex-mono`, `lora`) |
-| Forms | Waiver: Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with a Google Form as a backup copy. Free class bookings: the academy's Google Form only, since Dec 19, 2026 (Brian's decision). Google's answer can't be read, so class names in Site settings must match the form's choices exactly |
+| Forms | Waiver: Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with a Google Form as a backup copy. **Keep the service for the waiver** (Brian, Dec 19, 2026): Google rejects the copy (400, captcha) while that form has "Send responders a copy of their response" on, and the page can't see it. Free class bookings: the academy's Google Form only, since Dec 19, 2026 (Brian's decision). Google's answer can't be read, so class names in Site settings must match the form's choices exactly |
 
 ## Where things stand
 
