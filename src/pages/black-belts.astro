@@ -39,14 +39,15 @@ const filters = [{id: 'bb-all', label: 'All'}, {id: 'bb-deg', label: 'Degreed'},
   <!-- Hero -->
   <section data-a="hero" class="mx-auto grid max-w-[90rem] lg:grid-cols-[120px_minmax(0,1fr)_400px] xl:grid-cols-[200px_minmax(0,1fr)_566px]">
     <div class="hidden border-r border-base-content/10 lg:block"></div>
-    <div class="relative z-[2] px-6 pt-14 pb-8 lg:px-8 lg:pt-[76px] lg:pb-[72px] xl:px-12">
+    <!-- As on Adult classes: copy and figure share one grid area, so the wide figure shows whole and rests on the section line. -->
+    <div class="relative z-[2] px-6 pt-14 pb-8 lg:col-[2/4] lg:row-start-1 lg:px-8 lg:pt-[76px] lg:pb-[72px] xl:px-12">
       <p data-a="rise" class="text-label uppercase text-primary">{p.kicker}</p>
       <h1 data-a="heroTitle" class="mt-[18px] font-heading text-hero-sm font-semibold uppercase md:text-hero xl:text-hero-lg"><Lines text={p.headline} /></h1>
     </div>
-    <div class="flex px-6 pb-12 lg:px-8 lg:pt-[76px] lg:pb-[72px] xl:px-12">
-      <div data-a="heroFigWrap" class="relative grow lg:min-h-[440px]">
+    <div class="flex px-6 lg:col-[2/4] lg:row-start-1 lg:px-0 lg:pt-[76px]">
+      <div data-a="heroFigWrap" class="relative w-full grow overflow-hidden lg:min-h-[440px]">
         <Img image={p.heroImage} data-a="heroFig" sizes="(max-width: 991px) 100vw, 50vw" loading="eager"
-             class="relative h-auto w-full object-contain lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-auto lg:max-w-none" />
+             class="relative h-auto w-full object-contain lg:absolute lg:right-0 lg:bottom-0 lg:h-[86%] lg:w-auto lg:max-w-none xl:h-full" />
       </div>
     </div>
   </section>
