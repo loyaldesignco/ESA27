@@ -39,6 +39,8 @@
       .then(function () {
         form.hidden = true;
         if (done) { done.hidden = false; done.focus && done.setAttribute('tabindex', '-1'); done.focus && done.focus(); }
+        // Count the booking (js/analytics.js, live domain only). A tracking error must not look like a failed booking.
+        try { if (window.ESALead) window.ESALead(); } catch (err) {}
       })
       .catch(function () {
         if (fail) fail.hidden = false;

@@ -1,5 +1,5 @@
 /*
- * Google Analytics 4 and Meta Pixel page views. The IDs come from Sanity (Site settings → SEO defaults)
+ * Google Analytics 4 and Meta Pixel: page views, plus a lead for each free class booking. The IDs come from Sanity (Site settings → SEO defaults)
  * through window.__ESA.analytics; Shell.astro leaves this file out on noindex pages such as the waiver.
  * Runs only on the live domain (Site settings → Live site URL, with or without www), so visits to
  * localhost, previews and esa27.vercel.app are never counted.
@@ -36,4 +36,10 @@
     window.fbq('track', 'PageView');
     load('https://connect.facebook.net/en_US/fbevents.js');
   }
+
+  // Called by ds/booking.js once a booking has gone through. Sends the event alone, never form details.
+  window.ESALead = function () {
+    if (C.ga) window.gtag('event', 'generate_lead');
+    if (C.pixel) window.fbq('track', 'Lead');
+  };
 })();

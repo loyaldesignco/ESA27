@@ -122,7 +122,7 @@ Vercel → project → **Settings → Domains** → add `souzabjj.com` and follo
 
 ## 10. Google Analytics and Meta Pixel
 
-Both IDs are in **Site settings → SEO defaults**. Clear a field and publish to turn that one off. Visits are only counted on the domain in **Live site URL** (with or without www), so previews and esa27.vercel.app never show up in the reports. The waiver page is never tracked.
+Both IDs are in **Site settings → SEO defaults**. Clear a field and publish to turn that one off. Visits are only counted on the domain in **Live site URL** (with or without www), so previews and esa27.vercel.app never show up in the reports. The waiver page is never tracked. Each free class booking that goes through is also counted: `generate_lead` in Google Analytics and `Lead` in Meta, with no names or contact details.
 
 ---
 
