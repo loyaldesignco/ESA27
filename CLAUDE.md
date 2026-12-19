@@ -48,7 +48,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 ### Before souzabjj.com moves to Vercel
 
 - **Old addresses:** redirects for the previous Webflow pages are in `astro.config.mjs`.
-- **Analytics:** the GA4 and Meta Pixel IDs are in Site settings → SEO defaults. `public/js/analytics.js` only runs on the live domain and never on noindex pages. A successful booking also sends `generate_lead` (GA4) and `Lead` (Meta), with no form details (`window.ESALead`, called from `ds/booking.js`).
+- **Analytics:** the GA4 and Meta Pixel IDs are in Site settings → SEO defaults. `public/js/analytics.js` only runs on the live domain and never on noindex pages. A successful booking also sends `generate_lead` (GA4) and `Lead` (Meta), with no form details (`window.ESALead`, called from `ds/booking.js`). Vercel Speed Insights (`@vercel/speed-insights`, in `Shell.astro`) measures load times, also not on noindex pages; it has to be enabled in the Vercel project.
 - **Domain:** add `souzabjj.com` (main) and `www` (redirect) in Vercel, then change the DNS at GoDaddy. Then send a real test booking and check GA Realtime.
 - **Store:** ask the academy about `store.souzabjj.com`. It fails to load over HTTPS and had unrelated products in 2024; if unused, delete its DNS record.
 - **Privacy policy:** the site has none.

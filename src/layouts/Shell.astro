@@ -3,6 +3,7 @@
  * The document shell under LayoutDS: <head>, SEO, JSON-LD, CMS data for the page scripts, script order.
  * It imports no CSS (LayoutDS brings ds.css) and writes no body markup of its own.
  */
+import SpeedInsights from '@vercel/speed-insights/astro'
 import {rosterForScript, scheduleForScript} from '../lib/format'
 import {src} from '../lib/image'
 import {business, graph, webPage, website} from '../lib/schema'
@@ -99,5 +100,7 @@ const ld = graph([business(s, schedule, siteUrl, roster), website(s), webPage(s,
     {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>}
     {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>}
     <slot name="scripts" />
+    <!-- Vercel Speed Insights: real visitors' load times. In <body> because its custom element is not allowed in <head>. -->
+    {!noindex && <SpeedInsights />}
   </body>
 </html>
