@@ -58,6 +58,16 @@ export const siteSettings = defineType({
 
     str('siteUrl', 'Live site URL', {group: 'seo', description: 'e.g. https://souzabjj.com'}),
     img('shareImage', 'Default social share image', {group: 'seo'}),
+    str('gaId', 'Google Analytics ID', {
+      group: 'seo',
+      description: 'Starts with G-. Counts visits on the live domain only. Leave empty to turn it off.',
+      validation: (r: any) => r.regex(/^G-[A-Z0-9]+$/, {name: 'G-XXXXXXXXXX'}),
+    }),
+    str('metaPixelId', 'Meta Pixel ID', {
+      group: 'seo',
+      description: 'Numbers only. Counts visits on the live domain only. Leave empty to turn it off.',
+      validation: (r: any) => r.regex(/^\d+$/, {name: 'numbers only'}),
+    }),
   ],
   preview: {prepare: () => ({title: 'Site settings'})},
 })

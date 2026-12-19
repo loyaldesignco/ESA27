@@ -29,6 +29,11 @@ const canonical = siteUrl ? siteUrl + (Astro.url.pathname === '/' ? '/' : Astro.
 const ogImage = src(seo.image || s.shareImage, 1200) || '/og-default.jpg'
 const ogImageAbs = ogImage && ogImage.startsWith('/') ? siteUrl + ogImage : ogImage
 
+// Visitor tracking, never on noindex pages (the waiver holds personal details). See public/js/analytics.js.
+const analytics = !noindex && siteUrl && (s.gaId || s.metaPixelId)
+  ? {host: new URL(siteUrl).hostname, ga: s.gaId, pixel: s.metaPixelId}
+  : undefined
+
 const ESA = {
   site: {
     phone: s.phone,
@@ -47,6 +52,7 @@ const ESA = {
     // reCAPTCHA v3 site key (public); its domain list must include this site's domains
     recaptchaKey: import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '6LfBZxouAAAAAD0_hBnghwU2YtQe4kdTR_2k8m8Z',
   },
+  ...(analytics && {analytics}),
   ...data,
 }
 const ld = [withContext(business(s, schedule, siteUrl)), ...jsonLd]
@@ -79,6 +85,7 @@ const ld = [withContext(business(s, schedule, siteUrl)), ...jsonLd]
     <!-- CMS data for the page scripts -->
     <script is:inline define:vars={{ESA}}>window.__ESA = ESA;</script>
     <script is:inline src="/js/roster.js"></script>
+    {analytics && <script is:inline defer src="/js/analytics.js"></script>}
     <slot name="head" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>

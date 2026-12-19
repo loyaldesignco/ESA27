@@ -120,6 +120,10 @@ If you ever change the Google Form, to find the new IDs:
 
 Vercel → project → **Settings → Domains** → add `souzabjj.com` and follow the DNS instructions. Then update `PUBLIC_SITE_URL`, **Site settings → Live site URL**, and add the domain to Sanity CORS (step 3.4).
 
+## 10. Google Analytics and Meta Pixel
+
+Both IDs are in **Site settings → SEO defaults**. Clear a field and publish to turn that one off. Visits are only counted on the domain in **Live site URL** (with or without www), so previews and esa27.vercel.app never show up in the reports. The waiver page is never tracked.
+
 ---
 
 ## For developers
