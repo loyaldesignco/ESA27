@@ -10,7 +10,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 |---|---|
 | Framework | Astro 7, static output, `@astrojs/vercel` adapter, `trailingSlash: 'never'`, `build.format: 'file'` |
 | CSS | Tailwind 4.3 via `@tailwindcss/vite`, daisyUI 5.8, one custom theme `esa` |
-| CMS | Sanity, project `32uvoe9x`, dataset `production`. The Studio is hosted at **souzabjj.sanity.studio**, and `/studio` redirects there |
+| CMS | Sanity, project `32uvoe9x`, dataset `production`. The Studio is hosted at **souzabjj.sanity.studio**, and `/studio` redirects there. Studio v7 with the Media Browser plugin (`sanity-plugin-media`) and auto-updates on; a new major version needs `npx sanity deploy`. Keep `sanity`, `@sanity/vision` and `@sanity/astro` on versions that accept each other, or `npm ci` (and so Vercel) fails. Needs Node 22.21+ |
 | Hosting | Vercel project `esa27` (`prj_s3y966ekR4hua2F7lWbP1UBXzaVj`), team `team_fqIQSncoiwvLnAKZOAfXnqqX` |
 | Repo | `loyaldesignco/ESA27`. Production builds from `main` |
 | Live site | esa27.vercel.app, later **souzabjj.com** (Settings → `siteUrl`) |
@@ -44,6 +44,14 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 2. ~~Shorter meta descriptions.~~ All 8 published on Dec 17, 2026 (141–153 characters).
 3. ~~Merge `tailwind-daisyui` into `main`.~~ Done on Dec 17, 2026.
 4. ~~Run the daisyUI Blueprint audit.~~ Done on Dec 17, 2026. See `BLUEPRINT-AUDIT.md`: there were no code changes; every finding was a false positive or a known exception.
+
+### Before souzabjj.com moves to Vercel
+
+- **Old addresses:** redirects for the previous Webflow pages are in `astro.config.mjs`.
+- **Analytics:** the GA4 and Meta Pixel IDs are in Site settings → SEO defaults. `public/js/analytics.js` only runs on the live domain and never on noindex pages.
+- **Domain:** add `souzabjj.com` (main) and `www` (redirect) in Vercel, then change the DNS at GoDaddy. Then send a real test booking and check GA Realtime.
+- **Store:** ask the academy about `store.souzabjj.com`. It fails to load over HTTPS and had unrelated products in 2024; if unused, delete its DNS record.
+- **Privacy policy:** the site has none.
 
 ### Older open items, not code
 

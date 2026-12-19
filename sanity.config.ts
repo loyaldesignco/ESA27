@@ -1,6 +1,7 @@
 import {defineConfig} from 'sanity'
 import {structureTool, type StructureBuilder} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {media} from 'sanity-plugin-media'
 import {schemaTypes, SINGLETONS} from './schemas'
 
 // Works both inside Astro (import.meta.env) and in the Sanity CLI (process.env)
@@ -76,6 +77,8 @@ export default defineConfig({
             one(S, 'siteSettings', 'Site settings'),
           ]),
     }),
+    // Media tab: browse, search, tag and bulk-edit every image
+    media(),
     visionTool(),
   ],
   schema: {
