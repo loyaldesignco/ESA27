@@ -122,7 +122,7 @@ Vercel → project → **Settings → Domains** → `www.souzabjj.com` is the ma
 
 ## 10. Google Analytics and Meta Pixel
 
-Both IDs are in **Site settings → SEO defaults**. Clear a field and publish to turn that one off. Visits are only counted on the domain in **Live site URL** (with or without www), so previews and esa27.vercel.app never show up in the reports. The waiver page is never tracked. Each free class booking that goes through is also counted: `generate_lead` in Google Analytics and `Lead` in Meta, with no names or contact details.
+The IDs go in **Site settings → SEO defaults**. The Meta Pixel is off (removed December 20, 2026); only Google Analytics is in use. Clear a field and publish to turn that one off. Visits are only counted on the domain in **Live site URL** (with or without www), so previews and esa27.vercel.app never show up in the reports. The waiver page is never tracked. Each free class booking that goes through is also counted: `generate_lead` in Google Analytics (and `Lead` in Meta if the Pixel is on), with no names or contact details.
 
 ---
 
