@@ -22,6 +22,14 @@ const assetWidth = (img: any): number | null => {
   return m ? +m[1] : null
 }
 
+/** Pixel size of a Sanity image after its crop, for width/height so the browser keeps the space while it loads. */
+export function dimensions(img: any): {width?: number; height?: number} {
+  const m = /-(\d+)x(\d+)-\w+$/.exec(img?.asset?._ref || '')
+  if (!m) return {}
+  const {left = 0, right = 0, top = 0, bottom = 0} = img.crop || {}
+  return {width: Math.round(+m[1] * (1 - left - right)), height: Math.round(+m[2] * (1 - top - bottom))}
+}
+
 const isSvg = (img: any) => /-svg$/.test(img?.asset?._ref || '') || /\.svg$/i.test(localFile(img) || '')
 
 export function src(img: any, width?: number): string {

@@ -27,7 +27,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 
 ### Checks already passed on the branch
 
-- **axe:** 0 violations at 1440px on all 10 pages (9 pages plus `/styleguide`). At 375px the only finding is a minor one, see "Known exceptions".
+- **axe:** 0 violations at 1440px on all 10 pages (9 pages plus `/styleguide`). At 375px the only finding was the Menu label's role, fixed on Dec 20, 2026.
 - **Horizontal scroll:** none at 320, 375, 414, 768, 1024, 1280, 1440 or 1920px.
 - **Wrap-up cleanup:** before-and-after full-page screenshots are pixel-identical. The only differences are the live countdown and the random History particles.
 - **Behaviour:**
@@ -96,7 +96,7 @@ The dataset is public, but Sanity never serves IDs with a dot in them without a 
 
 - `--color-belt-blue`, `--color-belt-purple` and `--color-belt-brown` are fixed `@theme` colors. They are real belt colors and must not change with a theme; the rules allow fixed colors for this.
 - Black belt photos have an inline `style="object-position:…"`. The value comes from the Sanity hotspot, so it can't be a static class.
-- The mobile Menu toggle is a `<label for="nav-drawer" role="button" tabindex="0">`, as in daisyUI's drawer pattern. axe reports it as a minor `aria-allowed-role` issue.
+- The mobile Menu and Close toggles are real `<button>`s that `menu.js` connects to the drawer checkbox (Dec 20, 2026), not daisyUI's usual `<label>`: `role="button"` isn't allowed on a label and fails Lighthouse. A `<noscript>` label over each one keeps the menu working without scripts.
 - The theme's `error` / `error-content` pair (`#d9413e` / `#fff`) is 4.39:1, below 4.5:1 for small text. So form error panels use `border-error bg-base-100 text-base-content`, not `alert-error`. `text-error` is used as red text on black (`bg-secondary`) sections.
 
 ---

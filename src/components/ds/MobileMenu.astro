@@ -1,7 +1,7 @@
 ---
 /**
  * Full-screen mobile menu: the side panel of a daisyUI drawer, opened by the #nav-drawer checkbox.
- * The open/close labels act as buttons; /js/ds/menu.js adds Enter/Space, Escape and focus handling.
+ * /js/ds/menu.js runs the open/close buttons, Escape and focus; without scripts, <noscript> labels cover them.
  * Labels slide up out of their masks when it opens. Fields: siteSettings.phone, phoneDial, street, city, region, zip.
  */
 import {tel} from '../../lib/format'
@@ -27,14 +27,17 @@ const delays = ['delay-[180ms]', 'delay-[230ms]', 'delay-[280ms]', 'delay-[330ms
   <label for="nav-drawer" aria-hidden="true" class="drawer-overlay"></label>
   <div class="flex min-h-full w-full flex-col bg-secondary px-5 pb-6 text-secondary-content">
     <div class="-mx-5 mb-6 flex h-[72px] items-center justify-between border-b border-secondary-content/15 px-5">
-      <a href="/"><img src="/images/logotype-white.svg" alt={s.siteName} class="h-8 w-auto" /></a>
-      <label for="nav-drawer" data-menu-toggle role="button" tabindex="0" aria-label="Close menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase">
-        Close
-        <span aria-hidden="true" class="relative block size-11 bg-primary">
-          <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 rotate-45 bg-primary-content"></span>
-          <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 -rotate-45 bg-primary-content"></span>
-        </span>
-      </label>
+      <a href="/"><img src="/images/logotype-white.svg" width="544" height="97" alt={s.siteName} class="h-8 w-auto" /></a>
+      <div class="relative">
+        <button type="button" data-menu-toggle aria-label="Close menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase">
+          Close
+          <span aria-hidden="true" class="relative block size-11 bg-primary">
+            <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 rotate-45 bg-primary-content"></span>
+            <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-1/2 -rotate-45 bg-primary-content"></span>
+          </span>
+        </button>
+        <noscript><label for="nav-drawer" class="absolute inset-0 cursor-pointer"><span class="sr-only">Close menu</span></label></noscript>
+      </div>
     </div>
 
     <div class="text-micro flex justify-between border-b border-secondary-content/15 pb-3.5 uppercase text-secondary-content/55">

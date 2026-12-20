@@ -1,7 +1,8 @@
 /*
- * Keyboard support for the CSS-only mobile drawer (#nav-drawer). The menu opens and closes without this
- * script; it adds Enter/Space on the Menu/Close buttons, Escape to close, aria-expanded, keeps the
- * page behind out of reach while open, moves focus in and back, and pauses smooth scrolling.
+ * Runs the mobile drawer: the Menu/Close buttons flip its checkbox (#nav-drawer). Also adds Escape to
+ * close, aria-expanded, keeps the page behind out of reach while open, moves focus in and back, and
+ * pauses smooth scrolling. Without scripts, <noscript> labels over the buttons open and close it.
+ * Loaded right after the drawer (LayoutDS), ahead of the CDN scripts, so an early tap works.
  */
 (function () {
   var box = document.getElementById('nav-drawer'), menu = document.getElementById('mobile-menu');
@@ -17,9 +18,7 @@
     else if (opener && menu.contains(document.activeElement)) opener.focus();
   }
   document.querySelectorAll('[data-menu-toggle]').forEach(function (t) {
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.checked = !box.checked; sync(); }
-    });
+    t.addEventListener('click', function () { box.checked = !box.checked; sync(); });
   });
   box.addEventListener('change', sync);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.checked) { box.checked = false; sync(); } });

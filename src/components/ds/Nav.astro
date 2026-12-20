@@ -1,7 +1,7 @@
 ---
 /**
- * Site nav: daisyUI navbar, a CSS-only dropdown for About, and the label that opens the mobile drawer
- * (the drawer itself is in LayoutDS). Fields: siteSettings.siteName, phone, phoneDial.
+ * Site nav: daisyUI navbar, a CSS-only dropdown for About, and the button that opens the mobile drawer
+ * (the drawer is in LayoutDS; /js/ds/menu.js runs the button, and a <noscript> label covers it without scripts). Fields: siteSettings.siteName, phone, phoneDial.
  */
 import {tel} from '../../lib/format'
 interface Props { settings: any }
@@ -24,7 +24,7 @@ const aboutCurrent = about.some((l) => l.href === path)
   <nav aria-label="Main" class="navbar mx-auto h-[72px] max-w-[90rem] px-5 lg:h-[88px] lg:px-14 xl:px-24">
     <div class="flex-1">
       <a href="/" aria-current={cur('/')} class="inline-block">
-        <img src="/images/logo-black.svg" alt={s.siteName} class="h-8 w-auto" />
+        <img src="/images/logo-black.svg" width="655" height="111" alt={s.siteName} class="h-8 w-auto" />
       </a>
     </div>
 
@@ -49,12 +49,15 @@ const aboutCurrent = about.some((l) => l.href === path)
       <li><a href="/visit-us" aria-current={cur('/visit-us')} class="btn btn-primary btn-lg text-ui uppercase">Free class</a></li>
     </ul>
 
-    <label for="nav-drawer" data-menu-toggle role="button" tabindex="0" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase lg:hidden">
-      Menu
-      <span aria-hidden="true" class="relative block size-11 bg-primary">
-        <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-[5px] bg-primary-content"></span>
-        <span class="absolute inset-x-[13px] top-1/2 h-0.5 translate-y-[3px] bg-primary-content"></span>
-      </span>
-    </label>
+    <div class="relative lg:hidden">
+      <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="text-ui flex cursor-pointer items-center gap-3.5 uppercase">
+        Menu
+        <span aria-hidden="true" class="relative block size-11 bg-primary">
+          <span class="absolute inset-x-[13px] top-1/2 h-0.5 -translate-y-[5px] bg-primary-content"></span>
+          <span class="absolute inset-x-[13px] top-1/2 h-0.5 translate-y-[3px] bg-primary-content"></span>
+        </span>
+      </button>
+      <noscript><label for="nav-drawer" class="absolute inset-0 cursor-pointer"><span class="sr-only">Open menu</span></label></noscript>
+    </div>
   </nav>
 </header>
