@@ -1,6 +1,6 @@
 /*
  * Shared motion for design-system pages (GSAP + ScrollTrigger), driven by data-a hooks:
- *   nav, heroTitle (its data-a="line" children), heroCard, heroCta, split (headline lines on scroll),
+ *   heroFig (drifts on scroll), split (headline lines on scroll),
  *   rise, row, card, tile, day, town (fade and slide in on scroll), data-mag (magnetic buttons),
  *   vline/hline (hero rules drawing in), scrollLine (looping scroll cue), marquee (scroll-boosted loop).
  * Reveals use opacity, not autoAlpha: content waiting to animate stays visible to the keyboard and
@@ -15,20 +15,16 @@
   var E = 'expo.out';
 
   var tl = gsap.timeline({defaults: {ease: E}});
-  tl.from(q('nav'), {yPercent: -100, duration: 1.1}, 0)
-    .from(q('vline'), {scaleY: 0, transformOrigin: 'top', duration: 1.8, stagger: 0.15, ease: 'expo.inOut'}, 0)
+  // The hero's own content (nav, headline, buttons, photo) shows at once, with no intro: hiding it to animate it in
+  // delays the largest paint. Only the thin decorative lines draw in.
+  tl.from(q('vline'), {scaleY: 0, transformOrigin: 'top', duration: 1.8, stagger: 0.15, ease: 'expo.inOut'}, 0)
     .from(q('hline'), {scaleX: 0, transformOrigin: 'left', duration: 1.8, ease: 'expo.inOut'}, 0.25);
-  var title = q('heroTitle')[0];
-  if (title) tl.from(q('line', title), {yPercent: 118, duration: 1.4, stagger: 0.09}, 0.3);
-  tl.from(q('heroCta'), {yPercent: 60, opacity: 0, duration: 1.1}, 1);
-  tl.from(q('heroCard'), {yPercent: 14, opacity: 0, duration: 1.2, stagger: 0.1}, 0.7);
 
-  // Hero cut-out: the figure wipes up into view and settles from a slight zoom, then drifts on scroll.
+  // Hero cut-out: drifts on scroll (desktop).
   var IO = 'expo.inOut', desk = matchMedia('(min-width: 992px)').matches;
-  var figWrap = q('heroFigWrap'), fig = q('heroFig'), hero = q('hero')[0];
-  if (figWrap.length) {
-    tl.fromTo(figWrap, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: IO}, 0.4).from(fig, {scale: 1.2, duration: 2}, 0.4);
-    if (hero && desk) gsap.to(fig, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6}});
+  var fig = q('heroFig'), hero = q('hero')[0];
+  if (fig.length && hero && desk) {
+    gsap.to(fig, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6}});
   }
   tl.from(q('corner'), {scale: 0, transformOrigin: 'top left', duration: 1.1}, 1.1);
 

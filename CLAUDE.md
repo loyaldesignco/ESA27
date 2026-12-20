@@ -169,7 +169,7 @@ Every page file opens with a header comment that lists the Sanity fields it uses
 
 ### Animation hooks (`data-a="…"`, handled in `anim.js`)
 
-- **Hero:** `hero`, `nav`, `heroTitle` (its `line` children), `heroCta`, `heroCard`, `heroFigWrap` / `heroFig`, `corner`, `vline` / `hline`, `scrollLine`.
+- **Hero:** `heroFig` drifts on scroll inside `hero` (desktop); `corner`, `vline` / `hline` draw in; `scrollLine` loops. The nav, headline, buttons, cards and photo have **no intro on purpose** (Dec 20, 2026): hiding them to animate them in made Lighthouse's largest paint jump from about 1 s to 4 s. The old hooks (`nav`, `heroTitle`, `heroCta`, `heroCard`, `heroFigWrap`) are still in the markup but do nothing.
 - **Scroll reveals:** `split` (headline lines), `rise`, `row`, `card`, `tile`, `day`, `town`.
 - **Other:** `marquee`, `portraitWrap` / `portrait` / `badge`, `data-mag` (magnetic buttons). There's also a round cursor on fine pointers.
 - **Reveals animate `opacity`, not `autoAlpha`,** so content that hasn't animated in yet stays reachable by keyboard.
