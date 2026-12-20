@@ -10,7 +10,7 @@ const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production'
 const builder = projectId ? createImageUrlBuilder({projectId, dataset}) : null
 
-const WIDTHS = [500, 800, 1080, 1600, 2000, 2600, 3200]
+const WIDTHS = [300, 500, 800, 1080, 1600, 2000, 2600, 3200]
 
 const localFile = (img: any): string | null => {
   const m = /images\/(.+)$/.exec(img?._sanityAsset || '')

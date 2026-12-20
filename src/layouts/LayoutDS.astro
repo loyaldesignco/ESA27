@@ -28,7 +28,7 @@ const s = props.shared.settings
   <script is:inline src="/js/ds/menu.js"></script>
   <slot name="head" slot="head" />
   <Fragment slot="scripts">
-    <script is:inline src="/js/ds/top.js"></script>
+    <script is:inline defer src="/js/ds/top.js"></script>
     <slot name="scripts" />
   </Fragment>
 </Shell>

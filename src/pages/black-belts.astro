@@ -133,7 +133,8 @@ const filters = [{id: 'bb-all', label: 'All'}, {id: 'bb-deg', label: 'Degreed'},
   <Cta cta={p.cta} />
 
   <Fragment slot="scripts">
-    <script is:inline src="/js/ds/anim.js"></script>
-    <script is:inline src="/js/ds/black-belts.js"></script>
+    <script is:inline defer src="/js/ds/anim.js"></script>
+    <script is:inline defer src="/js/roster.js"></script>
+    <script is:inline defer src="/js/ds/black-belts.js"></script>
   </Fragment>
 </LayoutDS>

@@ -260,8 +260,9 @@ const micro = 'text-[10px] font-semibold tracking-[.18em] uppercase'
   <Cta cta={p.cta} />
 
   <Fragment slot="scripts">
-    <script is:inline src="/js/instructors-roster.js"></script>
-    <script is:inline src="/js/ds/anim.js"></script>
-    <script is:inline src="/js/ds/instructors.js"></script>
+    <script is:inline defer src="/js/roster.js"></script>
+    <script is:inline defer src="/js/instructors-roster.js"></script>
+    <script is:inline defer src="/js/ds/anim.js"></script>
+    <script is:inline defer src="/js/ds/instructors.js"></script>
   </Fragment>
 </LayoutDS>

@@ -55,7 +55,37 @@
 }
 
 /*
- * Tokens daisyUI has no slot for. Fonts come from the Adobe Fonts kit loaded in the layout.
+ * Backup fonts shown until the real ones arrive: system fonts scaled to the width and line height of
+ * Titillium Web and IBM Plex Mono, so headlines keep their line breaks and nothing jumps when they load.
+ */
+@font-face {
+  font-family: "heading-backup";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 87.5%;
+  ascent-override: 126%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "heading-backup";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  size-adjust: 86.5%;
+  ascent-override: 127%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "mono-backup";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Droid Sans Mono");
+  ascent-override: 112%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Tokens daisyUI has no slot for. The --face-* fonts are set up in astro.config.mjs and loaded in Shell.astro.
  * Belt colors are real belt colors (they must not change with a theme), used only by the competition
  * record and the black belt roster.
  */
@@ -64,9 +94,9 @@
   --breakpoint-lg: 62rem;
   --breakpoint-xl: 80rem;
 
-  --font-heading: "titillium-web", sans-serif;
-  --font-body: "ibm-plex-mono", ui-monospace, monospace;
-  --font-quote: "lora", Georgia, serif;
+  --font-heading: var(--face-heading), "heading-backup", sans-serif;
+  --font-body: var(--face-body), "mono-backup", ui-monospace, monospace;
+  --font-quote: var(--face-quote), Georgia, serif;
 
   --color-belt-blue: #1b4fa0;
   --color-belt-purple: #5b2a86;

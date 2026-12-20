@@ -1,5 +1,5 @@
 // @ts-check
-import {defineConfig} from 'astro/config'
+import {defineConfig, fontProviders} from 'astro/config'
 import {loadEnv} from 'vite'
 import sanity from '@sanity/astro'
 import vercel from '@astrojs/vercel'
@@ -26,6 +26,13 @@ export default defineConfig({
     '/style-sheet': '/',
   },
   build: {format: 'file'},
+  // Open-source fonts, downloaded at build time and served from this site. Only the weights the design uses: add one
+  // here before using it. ds.css turns the variables into font-heading, font-body and font-quote, with backup fonts.
+  fonts: [
+    {provider: fontProviders.google(), name: 'Titillium Web', cssVariable: '--face-heading', weights: [400, 600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext'], fallbacks: []},
+    {provider: fontProviders.google(), name: 'IBM Plex Mono', cssVariable: '--face-body', weights: [400, 600], styles: ['normal'], subsets: ['latin', 'latin-ext'], fallbacks: []},
+    {provider: fontProviders.google(), name: 'Lora', cssVariable: '--face-quote', weights: [400], styles: ['italic'], subsets: ['latin'], fallbacks: []},
+  ],
   vite: {plugins: [tailwindcss()]},
   integrations: [
     sanity({

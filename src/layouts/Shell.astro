@@ -3,6 +3,7 @@
  * The document shell under LayoutDS: <head>, SEO, JSON-LD, CMS data for the page scripts, script order.
  * It imports no CSS (LayoutDS brings ds.css) and writes no body markup of its own.
  */
+import {Font} from 'astro:assets'
 import SpeedInsights from '@vercel/speed-insights/astro'
 import {rosterForScript, scheduleForScript} from '../lib/format'
 import {src} from '../lib/image'
@@ -79,15 +80,14 @@ const ld = graph([business(s, schedule, siteUrl, roster), website(s), webPage(s,
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
 
-    <!-- Adobe Fonts kit (Titillium Web, IBM Plex Mono, Lora) -->
-    <script is:inline src="https://use.typekit.net/poh0yjf.js"></script>
-    <script is:inline>try{Typekit.load();}catch(e){}</script>
+    <!-- Titillium Web, IBM Plex Mono and Lora, served from this site (fonts in astro.config.mjs) -->
+    <Font cssVariable="--face-heading" preload={[{weight: 600, style: 'normal', subset: 'latin'}]} />
+    <Font cssVariable="--face-body" preload={[{weight: 400, style: 'normal', subset: 'latin'}]} />
+    <Font cssVariable="--face-quote" />
 
     <!-- CMS data for the page scripts -->
     <script is:inline define:vars={{ESA}}>window.__ESA = ESA;</script>
-    <script is:inline src="/js/roster.js"></script>
     {analytics && <script is:inline defer src="/js/analytics.js"></script>}
     <slot name="head" />
     <script type="application/ld+json" set:html={ld} />
@@ -95,10 +95,11 @@ const ld = graph([business(s, schedule, siteUrl, roster), website(s), webPage(s,
   <body>
     <slot />
 
-    <script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script is:inline src="/js/ds/smooth.js"></script>
-    {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>}
-    {gsap && <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>}
+    <!-- All deferred: they run in this order once the page is parsed, without holding up the first paint. -->
+    <script is:inline defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script is:inline defer src="/js/ds/smooth.js"></script>
+    {gsap && <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>}
+    {gsap && <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>}
     <slot name="scripts" />
     <!-- Vercel Speed Insights: real visitors' load times. In <body> because its custom element is not allowed in <head>. -->
     {!noindex && <SpeedInsights />}

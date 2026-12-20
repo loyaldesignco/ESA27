@@ -15,7 +15,7 @@ Handoff for Claude Code. Brian Punger (Loyal Design Co) moved the site from a We
 | Repo | `loyaldesignco/ESA27`. Production builds from `main` |
 | Live site | **www.souzabjj.com** since Dec 19, 2026 (Settings → `siteUrl`); `souzabjj.com` redirects to it. Also on esa27.vercel.app |
 | Motion | GSAP 3.13 + ScrollTrigger, Lenis 1.1 and three.js 0.149, all from CDNs |
-| Fonts | Adobe Fonts kit `poh0yjf` (`titillium-web`, `ibm-plex-mono`, `lora`) |
+| Fonts | Titillium Web, IBM Plex Mono and Lora (open source, from Google Fonts), downloaded at build time by Astro (`fonts` in `astro.config.mjs`) and served from the site since Dec 20, 2026. Only the weights in use are included: add a weight there before using it. The Adobe kit `poh0yjf` is no longer used |
 | Forms | Waiver: Loyal Design forms service (`window.ESAForms`, `/js/forms.js`) with a Google Form as a backup copy. **Keep the service for the waiver** (Brian, Dec 19, 2026): the page can't see Google's answer, and Google rejects every copy (400, captcha) if someone turns on "Send responders a copy of their response" in that form. The Google Form's wording matches waiverPage.waiverText; change both together. Free class bookings: the academy's Google Form only, since Dec 19, 2026 (Brian's decision). Google's answer can't be read, so class names in Site settings must match the form's choices exactly |
 
 ## Where things stand
@@ -86,6 +86,7 @@ The dataset is public, but Sanity never serves IDs with a dot in them without a 
   - `@plugin "daisyui/theme"`
   - `@theme` tokens
   - font-family declarations in `@layer base`
+  - `@font-face` for the backup fonts: system fonts scaled to the same width, so headlines don't rewrap when the real fonts load
 - **Brand look in markup.** Buttons carry `text-ui uppercase`, or size + `tracking-[…]` + `uppercase`, on the element itself.
 - **No viewport-scaled type** (`vw` in font sizes). Container query units (`cqi`) are used once, on the Kids hero.
 - **No visual inline styles.** Generated effects use arbitrary utilities, e.g. `bg-[radial-gradient(...)]`.
@@ -178,6 +179,7 @@ Every page file opens with a header comment that lists the Sanity fields it uses
 
 ## Gotchas
 
+- **Page scripts use `defer`** and run in the order they appear. A new one needs `defer` too, or it runs before the scripts it depends on. `menu.js` is the exception: it stands alone and runs early on purpose.
 - **Tailwind only generates literal class strings.**
   - Never build a class name with `${}`. Use lookup objects with full class names instead (see `swatch` / `bar` in instructors.astro and `delays` in MobileMenu.astro).
   - `@source "../../public/js/ds"` makes Tailwind scan classes that are set from scripts.
