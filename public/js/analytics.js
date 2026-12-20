@@ -9,11 +9,16 @@
   var bare = function (h) { return String(h || '').toLowerCase().replace(/^www\./, ''); };
   if (!C.host || bare(location.hostname) !== bare(C.host)) return;
 
+  // Page views and leads queue up at once; the trackers' own (large) files wait for the page to finish loading,
+  // so they don't compete with the hero photo. They send whatever is queued when they arrive.
   function load(src) {
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = src;
-    document.head.appendChild(s);
+    var add = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    };
+    document.readyState === 'complete' ? add() : window.addEventListener('load', function () { setTimeout(add, 0); });
   }
 
   if (C.ga) {
